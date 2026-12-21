@@ -1,46 +1,62 @@
 # Portfolio Arturo
 
-Maquette [disponible sur dribbble](https://dribbble.com/shots/20753864-kawsar-design)
+Portfolio personnel réalisé avec Angular, à partir d'une maquette Dribbble : [kawsar design](https://dribbble.com/shots/20753864-kawsar-design).
 
-## Seance 1
+## Contenu de l'interface
 
-TODO:
+- En-tête et pied de page (`src/app/header/`, `src/app/footer/`)
+- Carte de présentation / biographie (`src/app/bio/`)
+- Cartes de projets réutilisables, alimentées par des `@Input()` (`src/app/card/`)
+- Bouton réutilisable (`src/app/button/`)
+- Composant d'animation (`src/app/animation/`), avec Anime.js
 
-- [x] Dans le fichier card.component.ts, définir les Inputs nécessaires pour afficher ce qu'il faut dans les cards
-- Dans le fichier app.component.html, ajouter trois autre cartes pour coller à la maquette. Les images SVG peuvent être trouvés sur le site [www.svgrepo.com](www.svgrepo.com)
+## Stack technique
 
-## Seance 2
+- Angular 16 (Angular CLI 16.0.1)
+- TypeScript 5
+- Anime.js 3.2 pour les animations
+- RxJS 7.8
+- Tests unitaires : Jasmine + Karma
 
-- Lire https://angular.io/guide/lifecycle-hooks
-- Dans le fichier bio.components.css, faire en sorte que la carte sois identique à l'exemple de la maquette
-- Dans le fichier button.component.css, faire en sorte que la carte sois identique à l'exemple de la maquette
-- Dans le fichier card.component.css, définir le style css pour que la carte ressemble à la maquette.
-- Créer un composant carte_2 qui affiche une image de ton projets, et le titre et le lien. Utiliser https://angular.io/api/common/NgFor
+## Lancer le projet
 
-## Information
+Prérequis : Node.js et npm.
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.0.1.
+```bash
+npm install
+npm start
+```
 
-## Development server
+Puis ouvrir http://localhost:4200/ dans le navigateur. L'application se recharge automatiquement à chaque modification du code source.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Autres commandes
 
-## Code scaffolding
+```bash
+npm run build   # build de production dans dist/
+npm test        # tests unitaires (Karma)
+npm run watch   # build en mode surveillance (configuration development)
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Structure du projet
 
-## Build
+```text
+src/
+  app/
+    animation/      composant d'animation (Anime.js)
+    bio/            carte de présentation
+    button/         bouton réutilisable
+    card/           carte de projet (@Input)
+    footer/         pied de page
+    header/         en-tête
+    app.component.* composant racine
+    app.module.ts   module principal
+    app-routing.module.ts  routes de l'application
+  assets/           ressources statiques (icônes SVG, images)
+  index.html        page d'entrée
+  main.ts           point d'entrée Angular
+  styles.css        styles globaux
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## État du projet
 
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Projet d'apprentissage Angular (2023), construit par séances à partir de la maquette : composants carte, bio et bouton en place, animations intégrées. Il s'agit d'une version d'entraînement, pas du portfolio en production ; le contenu (projets, textes) reste à compléter et à mettre à jour.
