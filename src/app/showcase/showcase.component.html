@@ -1,0 +1,40 @@
+<section id="apercu" class="section reveal">
+  <h2>Aperçus</h2>
+  <p class="section-lead">Maquettes et écrans de mes applications.</p>
+  <div class="showcase-grid">
+    <article *ngFor="let item of showcases" [class]="item.cardClass">
+      <a [class]="item.thumbClass" [href]="item.href" [attr.target]="item.external ? '_blank' : null" [attr.rel]="item.external ? 'noopener' : null" [attr.aria-label]="item.ariaLabel">
+        <div *ngIf="item.triptych; else singleImage" class="triptych">
+          <img *ngFor="let image of item.images" [src]="image.src" [alt]="image.alt" [width]="image.width" [height]="image.height" loading="lazy" />
+        </div>
+        <ng-template #singleImage>
+          <img *ngFor="let image of item.images" [src]="image.src" [alt]="image.alt" [width]="image.width" [height]="image.height" loading="lazy" />
+        </ng-template>
+        <span class="thumb-caption">{{ item.caption }}</span>
+      </a>
+      <div class="card-body">
+        <p class="tag">{{ item.tag }}</p>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.description }}</p>
+        <div class="card-actions">
+          <a *ngFor="let link of item.links" class="btn ghost" [href]="link.href" [attr.target]="link.external ? '_blank' : null" [attr.rel]="link.external ? 'noopener' : null">{{ link.label }}</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="gamematch-demo" class="section reveal">
+  <h2>GameMatch-iOS — Maquettes</h2>
+  <p class="section-lead">Design clair Direction A, standardisé sur tous les écrans dans Figma.</p>
+  <div class="phones">
+    <figure *ngFor="let screen of screens" class="phone">
+      <img [src]="screen.src" [alt]="screen.alt" width="430" height="894" loading="lazy" />
+      <figcaption>{{ screen.caption }}</figcaption>
+    </figure>
+  </div>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/ArPimentel/GameMatch-iOS" target="_blank" rel="noopener">Code GitHub</a>
+    <a class="btn" href="https://www.figma.com/design/ZpzlvuDNwaSvDBlAj35oMz/GameMatch-V2-%E2%80%94-Direction-A-clair-rafra%C3%AEchi" target="_blank" rel="noopener">Maquettes Figma</a>
+  </div>
+</section>
