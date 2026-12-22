@@ -1,0 +1,27 @@
+<section id="contact" class="contact reveal">
+  <div class="contact-inner">
+    <h2>Contact</h2>
+    <p>Un poste support N1 à pourvoir, un projet web, ou simplement envie d’échanger ? Écris-moi, je réponds vite — en français ou en espagnol.</p>
+    <form class="contact-form" (submit)="sendMessage($event, nameInput.value, emailInput.value, messageInput.value, botcheckInput.checked)">
+      <label>
+        <span>Nom</span>
+        <input #nameInput name="name" type="text" autocomplete="name" required placeholder="Ton nom" />
+      </label>
+      <label>
+        <span>E-mail</span>
+        <input #emailInput name="email" type="email" autocomplete="email" required placeholder="toi@exemple.com" />
+      </label>
+      <label>
+        <span>Message</span>
+        <textarea #messageInput name="message" rows="5" required placeholder="Bonjour Arturo, …"></textarea>
+      </label>
+      <input #botcheckInput type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div #recaptchaHost class="recaptcha"></div>
+      <button type="submit" class="btn primary" [disabled]="sending">{{ sending ? 'Envoi…' : 'Envoyer le message' }}</button>
+      <p *ngIf="formMessage" class="form-status" [class.success]="formStatus === 'success'" [class.error]="formStatus === 'error'" role="status">{{ formMessage }}</p>
+    </form>
+    <div class="cta">
+      <a *ngFor="let link of links" [class]="link.className" [href]="link.href" [attr.target]="link.external ? '_blank' : null" [attr.rel]="link.external ? 'noopener' : null">{{ link.label }}</a>
+    </div>
+  </div>
+</section>
