@@ -31,7 +31,7 @@ export interface Project {
   title: string;
   cardClass: string;
   tag: string;
-  benefit: string;
+  benefit: string; techLine: string;
   description: string;
   chips: string[];
   visual: ProjectVisual;
@@ -103,7 +103,7 @@ export const SKILLS: string[] = [
 
 export const PROJECTS: Project[] = [
   {
-    title: 'ChefCompass',
+    title: 'ChefCompass', techLine: 'Angular/TypeScript · Spring Boot/PostgreSQL (back séparé) · FR/EN/ES',
     cardClass: 'card project-card featured',
     tag: '● En ligne · Angular',
     benefit: 'Trouvez une recette et passez en cuisine sans friction.',
@@ -121,7 +121,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    title: 'GameMatch-iOS',
+    title: 'GameMatch-iOS', techLine: 'Swift/SwiftUI',
     cardClass: 'card project-card gamematch-card',
     tag: 'iOS · SwiftUI',
     benefit: 'Rencontrer des joueurs compatibles, sans swipe interminable.',
@@ -139,7 +139,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    title: 'Portfolio',
+    title: 'Portfolio', techLine: 'Angular/TypeScript/RxJS/Anime.js',
     cardClass: 'card project-card',
     tag: 'Angular · GitHub Pages',
     benefit: 'Ce site : rapide, responsive, déployé en continu.',
@@ -165,7 +165,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    title: 'ScheduleMaster',
+    title: 'ScheduleMaster', techLine: 'Spring Boot/Vue/SQL',
     cardClass: 'card project-card',
     tag: 'Java',
     benefit: 'Des plannings d’équipe lisibles en un coup d’œil.',
@@ -223,7 +223,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    title: 'Autres dépôts',
+    title: 'Autres dépôts', techLine: 'Java · Spring Boot · Angular · SQL',
     cardClass: 'card project-card',
     tag: 'Open source',
     benefit: 'Expérimenter, apprendre, publier.',
@@ -248,7 +248,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    title: 'Domotique',
+    title: 'Domotique', techLine: 'JavaScript/Three.js/WebGL',
     cardClass: 'card project-card',
     tag: 'IoT · Personnel',
     benefit: 'Une maison qui répond au doigt et à l’œil.',
