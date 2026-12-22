@@ -49,3 +49,17 @@ p:last-child{margin-bottom:0}
 .apercu-grid .thumb img{aspect-ratio:16/9;object-fit:cover;object-position:center top}
 .maquette-img{display:block;width:100%;height:auto;border-radius:24px;border:3px solid #2B405E;background:#F6F7FB}
 @media (max-width:760px){.apercu-grid{gap:20px}.phones{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+
+/* GameMatch : carte claire premium, vraies maquettes Direction A, aucun placeholder */
+.card.gamematch-card{background:#FFFFFF;border:1px solid #D9E2EC;border-radius:20px;box-shadow:0 18px 40px rgba(15,26,43,.28);color:#22304A;overflow:hidden}
+.card.gamematch-card h3{color:#16263D}
+.card.gamematch-card p{color:#46536E}
+.card.gamematch-card .tag{color:#0891B2}
+.card.gamematch-card a{color:#0E7490}
+.card.gamematch-card a:hover{color:#0891B2}
+.thumb.gamematch-thumb{margin:-26px -26px 22px;background:linear-gradient(160deg,#F6F7FB,#E8F4F8);border-bottom:1px solid #D9E2EC}
+.gamematch-triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:22px 22px 6px}
+.gamematch-triptych img{display:block;width:100%;height:auto;aspect-ratio:430/894;object-fit:cover;object-position:center top;border-radius:16px;border:1px solid #D9E2EC;background:#F6F7FB;box-shadow:0 10px 24px rgba(22,38,61,.16)}
+.apercu-grid .gamematch-triptych img{aspect-ratio:430/894;object-fit:cover;object-position:center top}
+.thumb.gamematch-thumb figcaption{padding:10px 26px 16px;color:#46536E;font-size:.82rem;font-weight:600}
+@media (max-width:760px){.thumb.gamematch-thumb{margin:-22px -22px 20px}.gamematch-triptych{gap:10px;padding:16px 16px 4px}.gamematch-triptych img{border-radius:12px}.thumb.gamematch-thumb figcaption{padding:8px 22px 14px}}
