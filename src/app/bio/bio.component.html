@@ -1,14 +1,13 @@
-<div class="card">
-  <img
-    class="picture"
-    src="/assets/images/profil_picture.png"
-    alt="Arturo Profile picture"
-  />
-  <div class="card-text">
-    <p class="card-little">{{ title }}</p>
-    <h1 class="card-h1">{{ subtitle }}</h1>
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Support informatique N1 · Lille · Français / Espagnol</p>
+    <h1>Arturo Pimentel</h1>
+    <p class="lead">Je dépanne les utilisateurs et je construis des applications web. Double culture FR/ES, sens du service, diagnostic méthodique.</p>
+    <div class="cta">
+      <a *ngFor="let link of links" [class]="link.className" [href]="link.href" [attr.target]="link.external ? '_blank' : null" [attr.rel]="link.external ? 'noopener' : null">{{ link.label }}</a>
+    </div>
   </div>
-  <div class="card-button-container">
-    <app-button [text]="textButton" />
+  <div class="hero-photo">
+    <img src="assets/images/profil_picture.png" alt="Arturo Pimentel" width="320" height="320" />
   </div>
-</div>
+</section>
