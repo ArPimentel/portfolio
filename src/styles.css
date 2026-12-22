@@ -85,3 +85,4 @@ app-header .nav.nav nav a{font-size:.86rem}
 }
 app-header{display:block;position:sticky;top:0;z-index:50;background:#0F1A2B!important}
 app-header .nav.nav{position:sticky;top:0;background:#0F1A2B!important;backdrop-filter:none!important}
+#projets .actions .btn{border-radius:12px!important;padding:10px 12px!important;min-height:44px!important;height:auto!important;font-size:.95rem!important;line-height:1.25!important;white-space:normal!important}
