@@ -1,0 +1,10 @@
+<ng-container [ngSwitch]="element.tag">
+  <div *ngSwitchCase="'div'" [class]="element.className">
+    {{ element.text }}
+    <app-mock-element *ngFor="let child of element.children" [element]="child"></app-mock-element>
+  </div>
+  <span *ngSwitchCase="'span'" [class]="element.className">{{ element.text }}</span>
+  <i *ngSwitchCase="'i'" [class]="element.className">{{ element.text }}</i>
+  <strong *ngSwitchCase="'strong'" [class]="element.className">{{ element.text }}</strong>
+  <code *ngSwitchCase="'code'" [class]="element.className">{{ element.text }}</code>
+</ng-container>
