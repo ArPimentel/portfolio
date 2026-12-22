@@ -8,23 +8,23 @@
     </div>
   </ng-template>
   <ng-template #visualContent>
-    <div *ngIf="project.visual.triptych; else singleVisual" class="triptych">
+    <span *ngIf="project.visual.triptych; else singleVisual" class="gamematch-triptych">
       <img *ngFor="let image of project.visual.images" [src]="image.src" [alt]="image.alt" />
-    </div>
+    </span>
     <ng-template #singleVisual>
       <img *ngFor="let image of project.visual.images" [src]="image.src" [alt]="image.alt" />
       <app-mock-element *ngIf="project.visual.mock" [element]="project.visual.mock"></app-mock-element>
     </ng-template>
   </ng-template>
-  <div class="card-body">
-    <p class="tag">{{ project.tag }}</p>
+  <div class="project-body">
+    <span class="tag">{{ project.tag }}</span>
     <h3>{{ project.title }}</h3>
     <p class="benefit">{{ project.benefit }}</p>
     <p>{{ project.description }}</p>
-    <ul class="chips">
-      <li *ngFor="let chip of project.chips">{{ chip }}</li>
-    </ul>
-    <div class="card-actions">
+    <div class="chips">
+      <span *ngFor="let chip of project.chips">{{ chip }}</span>
+    </div>
+    <div class="actions">
       <a *ngFor="let action of project.actions" [class]="action.className" [href]="action.href" [attr.target]="action.external ? '_blank' : null" [attr.rel]="action.external ? 'noopener' : null">{{ action.label }}</a>
     </div>
   </div>
