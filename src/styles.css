@@ -43,3 +43,9 @@ p:last-child{margin-bottom:0}
 .recaptcha-wrap{display:flex;justify-content:center;max-width:100%;overflow:hidden}
 .recaptcha-wrap .g-recaptcha{transform-origin:center top}
 @media (max-width:360px){.recaptcha-wrap .g-recaptcha{transform:scale(.86);margin:-8px 0}}
+
+/* Aperçu & maquettes : cartes et écrans GameMatch, responsive */
+.apercu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.apercu-grid .thumb img{aspect-ratio:16/9;object-fit:cover;object-position:center top}
+.maquette-img{display:block;width:100%;height:auto;border-radius:24px;border:3px solid #2B405E;background:#F6F7FB}
+@media (max-width:760px){.apercu-grid{gap:20px}.phones{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
