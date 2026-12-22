@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="Maquette d'écrans GameMatch-iOS">
+<rect width="960" height="540" fill="#0F1A2B"/>
+<text x="48" y="64" font-family="Segoe UI,Arial,sans-serif" font-size="34" font-weight="700" fill="#EEF1F5">GameMatch-iOS</text>
+<text x="48" y="98" font-family="Segoe UI,Arial,sans-serif" font-size="20" fill="#D07A4A">Maquette d'écrans · prototype SwiftUI</text>
+<g font-family="Segoe UI,Arial,sans-serif" text-anchor="middle">
+<g><rect x="90" y="140" width="200" height="350" rx="32" fill="#16263D" stroke="#C26A3D" stroke-width="4"/><circle cx="190" cy="235" r="42" fill="#C26A3D"/><text x="190" y="248" font-size="34" fill="#fff">GM</text><text x="190" y="330" font-size="26" font-weight="700" fill="#EEF1F5">Accueil</text><text x="190" y="366" font-size="18" fill="#B9C4D4">Profils de joueurs</text></g>
+<g><rect x="380" y="140" width="200" height="350" rx="32" fill="#16263D" stroke="#2B405E" stroke-width="4"/><rect x="420" y="195" width="120" height="84" rx="14" fill="#C26A3D"/><text x="480" y="330" font-size="26" font-weight="700" fill="#EEF1F5">Jeux</text><text x="480" y="366" font-size="18" fill="#B9C4D4">Catalogue &amp; favoris</text></g>
+<g><rect x="670" y="140" width="200" height="350" rx="32" fill="#16263D" stroke="#2B405E" stroke-width="4"/><circle cx="740" cy="235" r="34" fill="#D07A4A"/><circle cx="805" cy="235" r="34" fill="#8FA3BC"/><text x="770" y="330" font-size="26" font-weight="700" fill="#EEF1F5">Match</text><text x="770" y="366" font-size="18" fill="#B9C4D4">Profils compatibles</text></g>
+</g></svg>
