@@ -24,6 +24,13 @@ const l = (x1: string, y1: string, x2: string, y2: string, className: string): O
 });
 const pl = (points: string, className: string): OutlineShape => ({ kind: 'polyline', points, className });
 
+const stripe = (className: string, d: string): SvgPath => ({
+  className,
+  d,
+  dataD: 'M0,0 L0,0 L0,0 L0,0 L0,0 Z',
+});
+const kana = (d: string): SvgPath => ({ d, dataD: 'M0,0 L0,0 L0,0 L0,0 Z' });
+
 @Component({
   selector: 'app-animation',
   templateUrl: './animation.component.html',
@@ -31,62 +38,62 @@ const pl = (points: string, className: string): OutlineShape => ({ kind: 'polyli
 })
 export class AnimationComponent implements AfterViewInit {
   readonly stripesLeft: SvgPath[] = [
-    { className: 'stripe-left', d: 'M8,20 L12,16 L-7,0 L-11,4 L8,20 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 L0,0 Z' },
-    { className: 'stripe-left', d: 'M3,32 L7,28 L-12,12 L-16,16 L3,32 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 L0,0 Z' },
-    { className: 'stripe-left', d: 'M-2,44 L2,40 L-17,24 L-21,28 L-2,44 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 L0,0 Z' },
-    { className: 'stripe-left', d: 'M-7,56 L-3,52 L-22,36 L-26,40 L-7,56 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 L0,0 Z' },
+    stripe('stripe-left', 'M8,20 L12,16 L-7,0 L-11,4 L8,20 Z'),
+    stripe('stripe-left', 'M3,32 L7,28 L-12,12 L-16,16 L3,32 Z'),
+    stripe('stripe-left', 'M-2,44 L2,40 L-17,24 L-21,28 L-2,44 Z'),
+    stripe('stripe-left', 'M-7,56 L-3,52 L-22,36 L-26,40 L-7,56 Z'),
   ];
 
   readonly stripesRight: SvgPath[] = [
-    { className: 'stripe-right', d: 'M-8,20 L-12,16 L7,0 L11,4 L-8,20 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 L0,0 Z' },
-    { className: 'stripe-right', d: 'M-3,32 L-7,28 L12,12 L16,16 L-3,32 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 L0,0 Z' },
-    { className: 'stripe-right', d: 'M2,44 L-2,40 L17,24 L21,28 L2,44 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 L0,0 Z' },
-    { className: 'stripe-right', d: 'M7,56 L3,52 L22,36 L26,40 L7,56 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 L0,0 Z' },
+    stripe('stripe-right', 'M-8,20 L-12,16 L7,0 L11,4 L-8,20 Z'),
+    stripe('stripe-right', 'M-3,32 L-7,28 L12,12 L16,16 L-3,32 Z'),
+    stripe('stripe-right', 'M2,44 L-2,40 L17,24 L21,28 L2,44 Z'),
+    stripe('stripe-right', 'M7,56 L3,52 L22,36 L26,40 L7,56 Z'),
   ];
 
   readonly katakana: SvgPath[] = [
-    { d: 'M-13.5,7.5 L-13.5,-7.5 L-28.5,-7.5 L-28.5,7.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M1.5,7.5 L1.5,-7.5 L-13.5,-7.5 L-13.5,7.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M16.5,7.5 L16.5,-7.5 L1.5,-7.5 L1.5,7.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M-13.5,22.5 L-13.5,7.5 L-28.5,7.5 L-28.5,22.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M1.5,22.5 L1.5,7.5 L-13.5,7.5 L-13.5,22.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M16.5,22.5 L16.5,7.5 L1.5,7.5 L1.5,22.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M-13.5,37.5 L-13.5,22.5 L-28.5,22.5 L-28.5,37.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M1.5,37.5 L1.5,22.5 L-13.5,22.5 L-13.5,37.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M16.5,37.5 L16.5,22.5 L1.5,22.5 L1.5,37.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M-13.5,52.5 L-13.5,37.5 L-28.5,37.5 L-28.5,52.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M1.5,52.5 L1.5,37.5 L-13.5,37.5 L-13.5,52.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M16.5,52.5 L16.5,37.5 L1.5,37.5 L1.5,52.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M-28.5,7.5 L-28.5,-7.5 L-43.5,-7.5 L-43.5,7.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M-28.5,22.5 L-28.5,7.5 L-43.5,7.5 L-43.5,22.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M-28.5,37.5 L-28.5,22.5 L-43.5,22.5 L-43.5,37.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M-28.5,52.5 L-28.5,37.5 L-43.5,37.5 L-43.5,52.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M-43.5,7.5 L-43.5,-7.5 L-58.5,-7.5 L-58.5,7.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M-43.5,22.5 L-43.5,7.5 L-58.5,7.5 L-58.5,22.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M-43.5,37.5 L-43.5,22.5 L-58.5,22.5 L-58.5,37.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M-43.5,52.5 L-43.5,37.5 L-58.5,37.5 L-58.5,52.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M31.5,7.5 L31.5,-7.5 L16.5,-7.5 L16.5,7.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M31.5,22.5 L31.5,7.5 L16.5,7.5 L16.5,22.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M31.5,37.5 L31.5,22.5 L16.5,22.5 L16.5,37.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M31.5,52.5 L31.5,37.5 L16.5,37.5 L16.5,52.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M46.5,7.5 L46.5,-7.5 L31.5,-7.5 L31.5,7.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M46.5,22.5 L46.5,7.5 L31.5,7.5 L31.5,22.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M46.5,37.5 L46.5,22.5 L31.5,22.5 L31.5,37.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M46.5,52.5 L46.5,37.5 L31.5,37.5 L31.5,52.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M61.5,7.5 L61.5,-7.5 L46.5,-7.5 L46.5,7.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M61.5,22.5 L61.5,7.5 L46.5,7.5 L46.5,22.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M61.5,37.5 L61.5,22.5 L46.5,22.5 L46.5,37.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M61.5,52.5 L61.5,37.5 L46.5,37.5 L46.5,52.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M-58.5,7.5 L-58.5,-7.5 L-73.5,-7.5 L-73.5,7.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M-58.5,22.5 L-58.5,7.5 L-73.5,7.5 L-73.5,22.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M-58.5,37.5 L-58.5,22.5 L-73.5,22.5 L-73.5,37.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M-58.5,52.5 L-58.5,37.5 L-73.5,37.5 L-73.5,52.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M76.5,7.5 L76.5,-7.5 L61.5,-7.5 L61.5,7.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M76.5,22.5 L76.5,7.5 L61.5,7.5 L61.5,22.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M76.5,37.5 L76.5,22.5 L61.5,22.5 L61.5,37.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M76.5,52.5 L76.5,37.5 L61.5,37.5 L61.5,52.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M31.5,22.5 L61.5,22.5 L46.5,7.5 L16.5,7.5 L31.5,22.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
-    { d: 'M61.5,7.5 L46.5,22.5 L61.5,22.5 L76.5,7.5 L61.5,7.5 Z', dataD: 'M0,0 L0,0 L0,0 L0,0 Z' },
+    kana('M-13.5,7.5 L-13.5,-7.5 L-28.5,-7.5 L-28.5,7.5 Z'),
+    kana('M1.5,7.5 L1.5,-7.5 L-13.5,-7.5 L-13.5,7.5 Z'),
+    kana('M16.5,7.5 L16.5,-7.5 L1.5,-7.5 L1.5,7.5 Z'),
+    kana('M-13.5,22.5 L-13.5,7.5 L-28.5,7.5 L-28.5,22.5 Z'),
+    kana('M1.5,22.5 L1.5,7.5 L-13.5,7.5 L-13.5,22.5 Z'),
+    kana('M16.5,22.5 L16.5,7.5 L1.5,7.5 L1.5,22.5 Z'),
+    kana('M-13.5,37.5 L-13.5,22.5 L-28.5,22.5 L-28.5,37.5 Z'),
+    kana('M1.5,37.5 L1.5,22.5 L-13.5,22.5 L-13.5,37.5 Z'),
+    kana('M16.5,37.5 L16.5,22.5 L1.5,22.5 L1.5,37.5 Z'),
+    kana('M-13.5,52.5 L-13.5,37.5 L-28.5,37.5 L-28.5,52.5 Z'),
+    kana('M1.5,52.5 L1.5,37.5 L-13.5,37.5 L-13.5,52.5 Z'),
+    kana('M16.5,52.5 L16.5,37.5 L1.5,37.5 L1.5,52.5 Z'),
+    kana('M-28.5,7.5 L-28.5,-7.5 L-43.5,-7.5 L-43.5,7.5 Z'),
+    kana('M-28.5,22.5 L-28.5,7.5 L-43.5,7.5 L-43.5,22.5 Z'),
+    kana('M-28.5,37.5 L-28.5,22.5 L-43.5,22.5 L-43.5,37.5 Z'),
+    kana('M-28.5,52.5 L-28.5,37.5 L-43.5,37.5 L-43.5,52.5 Z'),
+    kana('M-43.5,7.5 L-43.5,-7.5 L-58.5,-7.5 L-58.5,7.5 Z'),
+    kana('M-43.5,22.5 L-43.5,7.5 L-58.5,7.5 L-58.5,22.5 Z'),
+    kana('M-43.5,37.5 L-43.5,22.5 L-58.5,22.5 L-58.5,37.5 Z'),
+    kana('M-43.5,52.5 L-43.5,37.5 L-58.5,37.5 L-58.5,52.5 Z'),
+    kana('M31.5,7.5 L31.5,-7.5 L16.5,-7.5 L16.5,7.5 Z'),
+    kana('M31.5,22.5 L31.5,7.5 L16.5,7.5 L16.5,22.5 Z'),
+    kana('M31.5,37.5 L31.5,22.5 L16.5,22.5 L16.5,37.5 Z'),
+    kana('M31.5,52.5 L31.5,37.5 L16.5,37.5 L16.5,52.5 Z'),
+    kana('M46.5,7.5 L46.5,-7.5 L31.5,-7.5 L31.5,7.5 Z'),
+    kana('M46.5,22.5 L46.5,7.5 L31.5,7.5 L31.5,22.5 Z'),
+    kana('M46.5,37.5 L46.5,22.5 L31.5,22.5 L31.5,37.5 Z'),
+    kana('M46.5,52.5 L46.5,37.5 L31.5,37.5 L31.5,52.5 Z'),
+    kana('M61.5,7.5 L61.5,-7.5 L46.5,-7.5 L46.5,7.5 Z'),
+    kana('M61.5,22.5 L61.5,7.5 L46.5,7.5 L46.5,22.5 Z'),
+    kana('M61.5,37.5 L61.5,22.5 L46.5,22.5 L46.5,37.5 Z'),
+    kana('M61.5,52.5 L61.5,37.5 L46.5,37.5 L46.5,52.5 Z'),
+    kana('M-58.5,7.5 L-58.5,-7.5 L-73.5,-7.5 L-73.5,7.5 Z'),
+    kana('M-58.5,22.5 L-58.5,7.5 L-73.5,7.5 L-73.5,22.5 Z'),
+    kana('M-58.5,37.5 L-58.5,22.5 L-73.5,22.5 L-73.5,37.5 Z'),
+    kana('M-58.5,52.5 L-58.5,37.5 L-73.5,37.5 L-73.5,52.5 Z'),
+    kana('M76.5,7.5 L76.5,-7.5 L61.5,-7.5 L61.5,7.5 Z'),
+    kana('M76.5,22.5 L76.5,7.5 L61.5,7.5 L61.5,22.5 Z'),
+    kana('M76.5,37.5 L76.5,22.5 L61.5,22.5 L61.5,37.5 Z'),
+    kana('M76.5,52.5 L76.5,37.5 L61.5,37.5 L61.5,52.5 Z'),
+    kana('M31.5,22.5 L61.5,22.5 L46.5,7.5 L16.5,7.5 L31.5,22.5 Z'),
+    kana('M61.5,7.5 L46.5,22.5 L61.5,22.5 L76.5,7.5 L61.5,7.5 Z'),
   ];
 
   readonly textFills: SvgPath[] = [
@@ -212,14 +219,8 @@ export class AnimationComponent implements AfterViewInit {
   }
 
   create_animation() {
-    const logoAnimation = anime.timeline({
-      direction: 'alternate',
-      loop: true,
-    });
-    const timeline2 = anime.timeline({
-      direction: 'alternate',
-      loop: true,
-    });
+    const logoAnimation = anime.timeline({ direction: 'alternate', loop: true });
+    const timeline2 = anime.timeline({ direction: 'alternate', loop: true });
     timeline2.add({
       targets: '.stripes path',
       translateX: [-500, 0],
