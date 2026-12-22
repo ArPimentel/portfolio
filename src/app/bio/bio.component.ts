@@ -1,25 +1,12 @@
-import { Component, Input } from '@angular/core';
+import { Component } from '@angular/core';
+import { HERO_LINKS, LinkAction } from '../data/portfolio.data';
 
 @Component({
   selector: 'app-bio',
   templateUrl: './bio.component.html',
-  styleUrls: ['./bio.component.css']
+  styleUrls: ['../app.component.css'],
+  styles: [':host { display: contents; }'],
 })
 export class BioComponent {
-  @Input() title!: string;
-  @Input() subtitle!: string;
-  @Input() textButton!: string;
-
-  mes_projets = [
-    {
-      titre: "Animation",
-      lien: "https://github.com/...",
-      src: "/assets/images/captureX.png",
-      alt: "Capture ecran projet animation"
-    },
-    {
-    },
-    {
-    }
-  ];
+  readonly links: LinkAction[] = HERO_LINKS;
 }
