@@ -17,36 +17,45 @@ export class ContactComponent implements AfterViewInit {
   formStatus: FormStatus = 'idle';
   formMessage = '';
 
-  @ViewChild('recaptchaHost') recaptchaHost?: ElementRef<HTMLDivElement>;
+  @ViewChild('recaptchaContainer') recaptchaContainer?: ElementRef<HTMLDivElement>;
   private recaptchaWidgetId: number | null = null;
   private recaptchaToken = '';
-  private readonly recaptchaSiteKey = '6Le19E0uAAAAAPeRxgdQR9r6t-cZsU9PTXhSsGx';
+  private readonly recaptchaSiteKey = '6Le19E0uAAAAAPpeRxgdQR9r6t-cZsU9PTXhSsGx';
 
   ngAfterViewInit(): void {
     this.loadRecaptcha();
   }
 
   private loadRecaptcha(): void {
-    (window as any).onRecaptchaLoad = () => this.renderRecaptcha();
+    (window as any).onPortfolioRecaptchaLoad = () => this.renderRecaptcha();
     if ((window as any).grecaptcha?.render) {
       this.renderRecaptcha();
       return;
     }
     const script = document.createElement('script');
-    script.src = 'https://www.google.com/recaptcha/api.js?onload=onRecaptchaLoad&render=explicit';
+    script.src =
+      'https://www.google.com/recaptcha/api.js?onload=onPortfolioRecaptchaLoad&render=explicit&hl=fr';
     script.async = true;
     script.defer = true;
     document.head.appendChild(script);
   }
 
   private renderRecaptcha(): void {
-    if (!this.recaptchaHost || this.recaptchaWidgetId !== null) return;
-    this.recaptchaWidgetId = grecaptcha.render(this.recaptchaHost.nativeElement, {
+    if (!this.recaptchaContainer || this.recaptchaWidgetId !== null) return;
+    this.recaptchaWidgetId = grecaptcha.render(this.recaptchaContainer.nativeElement, {
       sitekey: this.recaptchaSiteKey,
+      theme: 'dark',
       callback: (token: string) => {
         this.recaptchaToken = token;
+        if (this.formStatus === 'error') {
+          this.formStatus = 'idle';
+          this.formMessage = '';
+        }
       },
       'expired-callback': () => {
+        this.recaptchaToken = '';
+      },
+      'error-callback': () => {
         this.recaptchaToken = '';
       },
     });
@@ -62,7 +71,8 @@ export class ContactComponent implements AfterViewInit {
   async sendMessage(event: Event, name: string, email: string, message: string, botcheck: boolean): Promise<void> {
     event.preventDefault();
     if (this.sending) return;
-    const token = this.recaptchaToken ||
+    const token =
+      this.recaptchaToken ||
       (this.recaptchaWidgetId !== null && (window as any).grecaptcha?.getResponse
         ? grecaptcha.getResponse(this.recaptchaWidgetId)
         : '');
@@ -81,7 +91,7 @@ export class ContactComponent implements AfterViewInit {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: 'ecc47126-da34-46a9-bc5e-99c530921541',
-          subject: 'Message depuis le portfolio - ' + name.trim(),
+          subject: `Message depuis le portfolio – ${name.trim()}`,
           from_name: 'Portfolio Arturo Pimentel',
           name: name.trim(),
           email: email.trim(),
@@ -98,7 +108,8 @@ export class ContactComponent implements AfterViewInit {
       this.resetRecaptcha();
     } catch {
       this.formStatus = 'error';
-      this.formMessage = 'L’envoi a échoué. Réessaie, ou écris directement à pimentel.arturo@gmail.com.';
+      this.formMessage =
+        'L’envoi a échoué. Réessaie, ou écris directement à pimentel.arturo@gmail.com.';
       this.resetRecaptcha();
     } finally {
       this.sending = false;
