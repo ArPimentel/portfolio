@@ -1,16 +1,12 @@
 import { Component, Input } from '@angular/core';
+import { Project } from '../data/portfolio.data';
 
 @Component({
   selector: 'app-card',
   templateUrl: './card.component.html',
-  styleUrls: ['./card.component.css']
+  styleUrls: ['../app.component.css'],
+  styles: [':host { display: contents; }'],
 })
 export class CardComponent {
-  // En utilisant les exemples bio.component.ts et button.component.ts
-  // Faire en sorte que ce composant prennent trois "Inputs" (appelés props en vue)
-  // Pour que le template recoivent les données qu'il faut
-  @Input() src!:string;
-  @Input() alt:string = "";
-  @Input() title!:string;
-  @Input() description:string = "";
+  @Input() project!: Project;
 }
