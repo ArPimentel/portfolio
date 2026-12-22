@@ -1,13 +1,11 @@
-<section class="hero">
-  <div class="hero-text">
-    <p class="eyebrow">Support informatique N1 · Lille · Français / Espagnol</p>
-    <h1>Arturo Pimentel</h1>
-    <p class="lead">Je dépanne les utilisateurs et je construis des applications web. Double culture FR/ES, sens du service, diagnostic méthodique.</p>
+<section class="hero reveal">
+  <div>
+    <p class="eyebrow">Arturo Pimentel · Lille · Bilingue français / espagnol</p>
+    <h1>Support informatique N1, diagnostic &amp; relation client</h1>
+    <p class="lead">Commercial pendant 13 ans, formé en Java, Angular et SwiftUI. Je connais les deux côtés du ticket : l’utilisateur qui appelle, et le technicien qui résout.</p>
     <div class="cta">
       <a *ngFor="let link of links" [class]="link.className" [href]="link.href" [attr.target]="link.external ? '_blank' : null" [attr.rel]="link.external ? 'noopener' : null">{{ link.label }}</a>
     </div>
   </div>
-  <div class="hero-photo">
-    <img src="assets/images/profil_picture.png" alt="Arturo Pimentel" width="320" height="320" />
-  </div>
+  <img class="photo" src="assets/images/arturo.jpg" alt="Portrait d’Arturo Pimentel" width="640" height="800" fetchpriority="high" />
 </section>
