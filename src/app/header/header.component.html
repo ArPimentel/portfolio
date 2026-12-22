@@ -1,1 +1,8 @@
-<p>header works!</p>
+<header class="nav">
+  <a class="brand" href="#top">{{ brand }}</a>
+  <nav><a *ngFor="let link of links" [href]="link.href">{{ link.label }}</a></nav>
+</header>
+
+
+
+
