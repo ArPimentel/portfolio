@@ -103,7 +103,7 @@ export const SKILLS: string[] = [
 
 export const PROJECTS: Project[] = [
   {
-    title: 'ChefCompass', techLine: 'Angular/TypeScript · Spring Boot/PostgreSQL (back séparé) · FR/EN/ES',
+    title: 'ChefCompass', techLine: 'Angular/TypeScript · Spring Boot/PostgreSQL (back séparé, non déployé) · FR/EN/ES',
     cardClass: 'card project-card featured',
     tag: '● En ligne · Angular',
     benefit: 'Trouvez une recette et passez en cuisine sans friction.',
@@ -117,7 +117,7 @@ export const PROJECTS: Project[] = [
     },
     actions: [
       { label: 'Voir la démo ↗', href: 'https://arpimentel.github.io/ChefCompass/', className: 'btn primary', external: true },
-      { label: 'Code', href: 'https://github.com/ArPimentel/ChefCompass', className: 'btn ghost', external: true },
+      { label: 'Code frontend', href: 'https://github.com/ArPimentel/ChefCompass-frontend', className: 'btn ghost', external: true }, { label: 'Code backend (non déployé)', href: 'https://github.com/ArPimentel/ChefCompass-backend', className: 'btn ghost', external: true },
     ],
   },
   {
@@ -286,8 +286,8 @@ export const SHOWCASES: Showcase[] = [
     thumbClass: 'thumb',
     images: [
       {
-        src: 'assets/images/chefcompass-arepa.jpg',
-        alt: 'Aperçu ChefCompass : arepa reina pepiada',
+        src: 'assets/images/chefcompass-premium.webp',
+        alt: 'Aperçu ChefCompass : interface premium actuelle',
         width: 960,
         height: 640,
       },
@@ -299,7 +299,7 @@ export const SHOWCASES: Showcase[] = [
       'Version ordinateur avec grandes bannières et choix de goût, version mobile, communauté. Maquettes desktop et mobile dans Figma.',
     links: [
       { label: 'Voir le site →', href: 'https://arpimentel.github.io/ChefCompass/', external: true },
-      { label: 'Code GitHub', href: 'https://github.com/ArPimentel/ChefCompass', external: true },
+      { label: 'Code frontend', href: 'https://github.com/ArPimentel/ChefCompass-frontend', external: true }, { label: 'Code backend (non déployé)', href: 'https://github.com/ArPimentel/ChefCompass-backend', external: true },
       {
         label: 'Maquettes Figma',
         href: 'https://www.figma.com/design/kBCQ9uudyzUimcOrZikUXU/ChefCompass-%E2%80%94-Direction-actuelle--version-am%C3%A9lior%C3%A9e-?node-id=3902-678',
