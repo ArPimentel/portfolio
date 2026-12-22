@@ -1,7 +1,31 @@
-<div class="card">
-  <!-- Enlevez les commentaires de cette partie pour travailler sur ce composant -->
-  <!-- <img [src]="icon" [alt]="altIcon" />
-  <p>{{title}}</p>
-  <p>{{description}}</p>
-   -->
-</div>
+<article [class]="project.cardClass">
+  <a *ngIf="project.visual.href; else plainVisual" [class]="project.visual.thumbClass" [href]="project.visual.href" [attr.target]="project.visual.external ? '_blank' : null" [attr.rel]="project.visual.external ? 'noopener' : null">
+    <ng-container *ngTemplateOutlet="visualContent"></ng-container>
+  </a>
+  <ng-template #plainVisual>
+    <div [class]="project.visual.thumbClass" [attr.aria-hidden]="project.visual.ariaHidden ? 'true' : null">
+      <ng-container *ngTemplateOutlet="visualContent"></ng-container>
+    </div>
+  </ng-template>
+  <ng-template #visualContent>
+    <span *ngIf="project.visual.triptych; else singleVisual" class="gamematch-triptych">
+      <img *ngFor="let image of project.visual.images" [src]="image.src" [alt]="image.alt" />
+    </span>
+    <ng-template #singleVisual>
+      <img *ngFor="let image of project.visual.images" [src]="image.src" [alt]="image.alt" />
+      <app-mock-element *ngIf="project.visual.mock" [element]="project.visual.mock"></app-mock-element>
+    </ng-template>
+  </ng-template>
+  <div class="project-body">
+    <span class="tag">{{ project.tag }}</span>
+    <h3>{{ project.title }}</h3>
+    <p class="benefit">{{ project.benefit }}</p>
+    <p>{{ project.description }}</p><p class="tech-line">{{ project.techLine }}</p>
+    <div class="chips">
+      <span *ngFor="let chip of project.chips">{{ chip }}</span>
+    </div>
+    <div class="actions">
+      <a *ngFor="let action of project.actions" [class]="action.className" [href]="action.href" [attr.target]="action.external ? '_blank' : null" [attr.rel]="action.external ? 'noopener' : null">{{ action.label }}</a>
+    </div>
+  </div>
+</article>

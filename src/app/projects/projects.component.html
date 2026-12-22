@@ -1,0 +1,8 @@
+<section id="projets" class="projects reveal">
+  <p class="eyebrow">Projets</p>
+  <h2>Des produits pensés pour l’utilisateur, pas des exercices.</h2>
+  <p class="intro">Chaque projet répond à un besoin concret : cuisiner, trouver des partenaires de jeu, organiser, automatiser.</p>
+  <div class="projects-grid">
+    <app-card *ngFor="let project of projects" [project]="project"></app-card>
+  </div>
+</section>

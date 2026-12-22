@@ -1,0 +1,36 @@
+<section id="apercu">
+  <h2>Aperçu &amp; maquettes</h2>
+  <div class="apercu-grid">
+    <article *ngFor="let item of showcases" [class]="item.cardClass">
+      <figure [class]="item.thumbClass">
+        <a [href]="item.href" [attr.target]="item.external ? '_blank' : null" [attr.rel]="item.external ? 'noopener' : null" [attr.aria-label]="item.ariaLabel">
+          <span *ngIf="item.triptych; else singleImage" class="gamematch-triptych">
+            <img *ngFor="let image of item.images" [src]="image.src" [alt]="image.alt" loading="lazy" [width]="image.width" [height]="image.height" />
+          </span>
+          <ng-template #singleImage>
+            <img *ngFor="let image of item.images" [src]="image.src" [alt]="image.alt" loading="lazy" [width]="image.width" [height]="image.height" />
+          </ng-template>
+          <figcaption>{{ item.caption }}</figcaption>
+        </a>
+      </figure>
+      <p class="tag">{{ item.tag }}</p>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.description }}</p>
+      <p>
+        <a *ngFor="let link of item.links" [href]="link.href" [attr.target]="link.external ? '_blank' : null" [attr.rel]="link.external ? 'noopener' : null">{{ link.label }}</a>
+      </p>
+    </article>
+  </div>
+</section>
+
+<section id="gamematch-demo">
+  <h2>GameMatch-iOS — aperçu</h2>
+  <p class="lead">Application iOS native SwiftUI, en développement. Maquettes Direction A ci-dessous : l’app n’est pas publiée sur l’App Store ni déployable en web ici.</p>
+  <div class="phones">
+    <div *ngFor="let screen of screens" class="phone">
+      <img class="maquette-img" [src]="screen.src" [alt]="screen.alt" loading="lazy" width="430" height="894" />
+      <p>{{ screen.caption }}</p>
+    </div>
+  </div>
+  <p><a href="https://github.com/ArPimentel/GameMatch-iOS" target="_blank" rel="noopener">Voir le code SwiftUI sur GitHub ↗</a></p>
+</section>
