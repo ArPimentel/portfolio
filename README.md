@@ -1,6 +1,6 @@
 # Portfolio — Arturo Pimentel
 
-Site personnel Angular 16 / TypeScript 5, responsive, bleu nuit/cuivre : support informatique N1 bilingue français-espagnol à Lille, compétences, projets (ChefCompass (démo frontend en ligne https://arpimentel.github.io/ChefCompass/ ; code frontend https://github.com/ArPimentel/ChefCompass-frontend ; code backend séparé, non déployé https://github.com/ArPimentel/ChefCompass-backend), GameMatch-iOS SwiftUI, ScheduleMaster), parcours, contact LinkedIn/GitHub.
+Site personnel Angular 16 / TypeScript 5, responsive, bleu nuit/cuivre : support informatique N1 bilingue français-espagnol à Lille, compétences, projets (ChefCompass (démo frontend en ligne https://chef-compass-lille.web.app/ ; code frontend https://github.com/ArPimentel/ChefCompass-frontend ; code backend séparé, non déployé https://github.com/ArPimentel/ChefCompass-backend), GameMatch-iOS SwiftUI, ScheduleMaster), parcours, contact LinkedIn/GitHub.
 
 ## Lancer
 `npm install` puis `npm start` — http://localhost:4200/
