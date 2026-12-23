@@ -117,7 +117,7 @@ export const PROJECTS: Project[] = [
     },
     actions: [
       { label: 'Voir la démo ↗', href: 'https://chef-compass-lille.web.app/', className: 'btn primary', external: true },
-      { label: 'Code frontend', href: 'https://github.com/ArPimentel/ChefCompass-frontend', className: 'btn ghost', external: true }, { label: 'Code backend (non déployé)', href: 'https://github.com/ArPimentel/ChefCompass-backend', className: 'btn ghost', external: true },
+      { label: 'Code frontend', href: 'https://github.com/ArPimentel/ChefCompass-frontend', className: 'btn ghost', external: true }, { label: 'Code backend (API Render en ligne)', href: 'https://github.com/ArPimentel/ChefCompass-backend', className: 'btn ghost', external: true },
     ],
   },
   {
@@ -299,7 +299,7 @@ export const SHOWCASES: Showcase[] = [
       'Version ordinateur avec grandes bannières et choix de goût, version mobile, communauté. Maquettes desktop et mobile dans Figma.',
     links: [
       { label: 'Voir le site →', href: 'https://chef-compass-lille.web.app/', external: true },
-      { label: 'Code frontend', href: 'https://github.com/ArPimentel/ChefCompass-frontend', external: true }, { label: 'Code backend (non déployé)', href: 'https://github.com/ArPimentel/ChefCompass-backend', external: true },
+      { label: 'Code frontend', href: 'https://github.com/ArPimentel/ChefCompass-frontend', external: true }, { label: 'Code backend (API Render en ligne)', href: 'https://github.com/ArPimentel/ChefCompass-backend', external: true },
       {
         label: 'Maquettes Figma',
         href: 'https://www.figma.com/design/kBCQ9uudyzUimcOrZikUXU/ChefCompass-%E2%80%94-Direction-actuelle--version-am%C3%A9lior%C3%A9e-?node-id=3902-678',
