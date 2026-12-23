@@ -110,13 +110,13 @@ export const PROJECTS: Project[] = [
     description: 'Recherche, filtres et favoris dans une interface rapide, déployée sur Firebase.',
     chips: ['Recherche', 'Favoris', 'Responsive'],
     visual: {
-      href: 'https://chef-compass-lille.web.app/',
+      href: 'https://chef-compass.fr/',
       external: true,
       thumbClass: 'thumb',
       images: [{ src: 'assets/images/chefcompass-premium.webp', alt: 'Chefs en cuisine, visuel premium ChefCompass' }],
     },
     actions: [
-      { label: 'Voir le site déployé ↗', href: 'https://chef-compass-lille.web.app/', className: 'btn primary', external: true },
+      { label: 'Voir le site déployé ↗', href: 'https://chef-compass.fr/', className: 'btn primary', external: true },
       { label: 'Code frontend', href: 'https://github.com/ArPimentel/ChefCompass-frontend', className: 'btn ghost', external: true }, { label: 'Code backend (API Render en ligne)', href: 'https://github.com/ArPimentel/ChefCompass-backend', className: 'btn ghost', external: true },
     ],
   },
@@ -280,7 +280,7 @@ export const PROJECTS: Project[] = [
 export const SHOWCASES: Showcase[] = [
   {
     cardClass: 'card',
-    href: 'https://chef-compass-lille.web.app/',
+    href: 'https://chef-compass.fr/',
     external: true,
     ariaLabel: 'Ouvrir le site ChefCompass',
     thumbClass: 'thumb',
@@ -298,7 +298,7 @@ export const SHOWCASES: Showcase[] = [
     description:
       'Version ordinateur avec grandes bannières et choix de goût, version mobile, communauté. Maquettes desktop et mobile dans Figma.',
     links: [
-      { label: 'Voir le site →', href: 'https://chef-compass-lille.web.app/', external: true },
+      { label: 'Voir le site →', href: 'https://chef-compass.fr/', external: true },
       { label: 'Code frontend', href: 'https://github.com/ArPimentel/ChefCompass-frontend', external: true }, { label: 'Code backend (API Render en ligne)', href: 'https://github.com/ArPimentel/ChefCompass-backend', external: true },
       {
         label: 'Maquettes Figma',
