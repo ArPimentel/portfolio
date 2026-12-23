@@ -95,3 +95,14 @@ app-header .nav.nav{position:sticky;top:0;background:#0F1A2B!important;backdrop-
 @media(max-width:420px){
 .hero .photo{height:340px!important}
 }
+/* Desktop : aucun débordement, header/hero centrés, photo entière */
+html,body{overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+img{max-width:100%}
+@media(min-width:761px){
+app-header .nav.nav{width:min(1180px,100%);margin:0 auto;padding:16px 24px;box-sizing:border-box}
+.hero{width:min(1120px,100%);margin:0 auto;padding:56px 24px 64px!important;box-sizing:border-box;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(320px,420px)!important;gap:48px!important;align-items:center;min-height:0!important}
+.hero .photo{width:100%!important;height:500px!important;max-height:520px!important;object-fit:cover!important;object-position:center 15%!important;justify-self:end}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero h1{max-width:620px}
+}
