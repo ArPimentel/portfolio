@@ -116,7 +116,7 @@ export const PROJECTS: Project[] = [
       images: [{ src: 'assets/images/chefcompass-premium.webp', alt: 'Chefs en cuisine, visuel premium ChefCompass' }],
     },
     actions: [
-      { label: 'Voir la démo ↗', href: 'https://chef-compass-lille.web.app/', className: 'btn primary', external: true },
+      { label: 'Voir le site déployé ↗', href: 'https://chef-compass-lille.web.app/', className: 'btn primary', external: true },
       { label: 'Code frontend', href: 'https://github.com/ArPimentel/ChefCompass-frontend', className: 'btn ghost', external: true }, { label: 'Code backend (API Render en ligne)', href: 'https://github.com/ArPimentel/ChefCompass-backend', className: 'btn ghost', external: true },
     ],
   },
