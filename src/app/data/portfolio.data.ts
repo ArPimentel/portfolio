@@ -107,16 +107,16 @@ export const PROJECTS: Project[] = [
     cardClass: 'card project-card featured',
     tag: '● En ligne · Angular',
     benefit: 'Trouvez une recette et passez en cuisine sans friction.',
-    description: 'Recherche, filtres et favoris dans une interface rapide, déployée sur GitHub Pages.',
+    description: 'Recherche, filtres et favoris dans une interface rapide, déployée sur Firebase.',
     chips: ['Recherche', 'Favoris', 'Responsive'],
     visual: {
-      href: 'https://arpimentel.github.io/ChefCompass/',
+      href: 'https://chef-compass-lille.web.app/',
       external: true,
       thumbClass: 'thumb',
       images: [{ src: 'assets/images/chefcompass-premium.webp', alt: 'Chefs en cuisine, visuel premium ChefCompass' }],
     },
     actions: [
-      { label: 'Voir la démo ↗', href: 'https://arpimentel.github.io/ChefCompass/', className: 'btn primary', external: true },
+      { label: 'Voir la démo ↗', href: 'https://chef-compass-lille.web.app/', className: 'btn primary', external: true },
       { label: 'Code frontend', href: 'https://github.com/ArPimentel/ChefCompass-frontend', className: 'btn ghost', external: true }, { label: 'Code backend (non déployé)', href: 'https://github.com/ArPimentel/ChefCompass-backend', className: 'btn ghost', external: true },
     ],
   },
@@ -280,7 +280,7 @@ export const PROJECTS: Project[] = [
 export const SHOWCASES: Showcase[] = [
   {
     cardClass: 'card',
-    href: 'https://arpimentel.github.io/ChefCompass/',
+    href: 'https://chef-compass-lille.web.app/',
     external: true,
     ariaLabel: 'Ouvrir le site ChefCompass',
     thumbClass: 'thumb',
@@ -298,7 +298,7 @@ export const SHOWCASES: Showcase[] = [
     description:
       'Version ordinateur avec grandes bannières et choix de goût, version mobile, communauté. Maquettes desktop et mobile dans Figma.',
     links: [
-      { label: 'Voir le site →', href: 'https://arpimentel.github.io/ChefCompass/', external: true },
+      { label: 'Voir le site →', href: 'https://chef-compass-lille.web.app/', external: true },
       { label: 'Code frontend', href: 'https://github.com/ArPimentel/ChefCompass-frontend', external: true }, { label: 'Code backend (non déployé)', href: 'https://github.com/ArPimentel/ChefCompass-backend', external: true },
       {
         label: 'Maquettes Figma',
