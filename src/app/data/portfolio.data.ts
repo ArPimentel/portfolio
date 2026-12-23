@@ -103,7 +103,7 @@ export const SKILLS: string[] = [
 
 export const PROJECTS: Project[] = [
   {
-    title: 'ChefCompass', techLine: 'Angular/TypeScript · Spring Boot/PostgreSQL (back séparé, non déployé) · FR/EN/ES',
+    title: 'ChefCompass', techLine: 'Angular/TypeScript · Site déployé sur Firebase · API Render en ligne · Spring Boot/PostgreSQL (code backend séparé) · FR/EN/ES',
     cardClass: 'card project-card featured',
     tag: '● En ligne · Angular',
     benefit: 'Trouvez une recette et passez en cuisine sans friction.',
