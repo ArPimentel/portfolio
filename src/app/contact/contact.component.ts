@@ -1,7 +1,7 @@
 import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
 import { CONTACT_LINKS, LinkAction } from '../data/portfolio.data';
 
-declare const grecaptcha: any;
+declare const hcaptcha: any;
 
 type FormStatus = 'idle' | 'success' | 'error';
 
@@ -20,7 +20,7 @@ export class ContactComponent implements AfterViewInit {
   @ViewChild('recaptchaContainer') recaptchaContainer?: ElementRef<HTMLDivElement>;
   private recaptchaWidgetId: number | null = null;
   private recaptchaToken = '';
-  private readonly recaptchaSiteKey = '6Le19E0uAAAAAPpeRxgdQR9r6t-cZsU9PTXhSsGx';
+  private readonly recaptchaSiteKey = '50b2fe65-b00b-4b9e-ad62-3ba471098be2';
 
   ngAfterViewInit(): void {
     this.loadRecaptcha();
@@ -28,13 +28,13 @@ export class ContactComponent implements AfterViewInit {
 
   private loadRecaptcha(): void {
     (window as any).onPortfolioRecaptchaLoad = () => this.renderRecaptcha();
-    if ((window as any).grecaptcha?.render) {
+    if ((window as any).hcaptcha?.render) {
       this.renderRecaptcha();
       return;
     }
     const script = document.createElement('script');
     script.src =
-      'https://www.google.com/recaptcha/api.js?onload=onPortfolioRecaptchaLoad&render=explicit&hl=fr';
+      'https://js.hcaptcha.com/1/api.js?onload=onPortfolioRecaptchaLoad&render=explicit&hl=fr';
     script.async = true;
     script.defer = true;
     document.head.appendChild(script);
@@ -42,7 +42,7 @@ export class ContactComponent implements AfterViewInit {
 
   private renderRecaptcha(): void {
     if (!this.recaptchaContainer || this.recaptchaWidgetId !== null) return;
-    this.recaptchaWidgetId = grecaptcha.render(this.recaptchaContainer.nativeElement, {
+    this.recaptchaWidgetId = hcaptcha.render(this.recaptchaContainer.nativeElement, {
       sitekey: this.recaptchaSiteKey,
       theme: 'dark',
       callback: (token: string) => {
@@ -63,8 +63,8 @@ export class ContactComponent implements AfterViewInit {
 
   private resetRecaptcha(): void {
     this.recaptchaToken = '';
-    if (this.recaptchaWidgetId !== null && (window as any).grecaptcha?.reset) {
-      grecaptcha.reset(this.recaptchaWidgetId);
+    if (this.recaptchaWidgetId !== null && (window as any).hcaptcha?.reset) {
+      hcaptcha.reset(this.recaptchaWidgetId);
     }
   }
 
@@ -73,8 +73,8 @@ export class ContactComponent implements AfterViewInit {
     if (this.sending) return;
     const token =
       this.recaptchaToken ||
-      (this.recaptchaWidgetId !== null && (window as any).grecaptcha?.getResponse
-        ? grecaptcha.getResponse(this.recaptchaWidgetId)
+      (this.recaptchaWidgetId !== null && (window as any).hcaptcha?.getResponse
+        ? hcaptcha.getResponse(this.recaptchaWidgetId)
         : '');
     if (!token) {
       this.formStatus = 'error';
@@ -97,7 +97,7 @@ export class ContactComponent implements AfterViewInit {
           email: email.trim(),
           message: message.trim(),
           botcheck: botcheck ? 'checked' : '',
-          'g-recaptcha-response': token,
+          'h-captcha-response': token,
         }),
       });
       const result = await response.json().catch(() => null);
