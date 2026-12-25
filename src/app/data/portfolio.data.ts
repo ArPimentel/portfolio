@@ -107,7 +107,7 @@ export const PROJECTS: Project[] = [
       href: 'https://chef-compass.fr/',
       external: true,
       thumbClass: 'thumb',
-      images: [{ src: 'assets/images/chefcompass-premium.webp', alt: 'Chefs en cuisine, visuel premium Chefs' Compass' }],
+      images: [{ src: 'assets/images/chefcompass-premium.webp', alt: "Chefs en cuisine, visuel premium Chefs' Compass" }],
     },
     actions: [
       { label: 'Voir le site déployé ↗', href: 'https://chef-compass.fr/', className: 'btn primary', external: true },
