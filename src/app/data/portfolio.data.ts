@@ -103,7 +103,7 @@ export const SKILLS: string[] = [
 
 export const PROJECTS: Project[] = [
   {
-    title: 'ChefCompass', techLine: 'Angular/TypeScript · Site déployé sur Firebase · API Render en ligne · Spring Boot/PostgreSQL (code backend séparé) · FR/EN/ES',
+    title: "Chefs' Compass", techLine: 'Angular/TypeScript · Site déployé sur Firebase · API Render en ligne · Spring Boot/PostgreSQL (code backend séparé) · FR/EN/ES',
     cardClass: 'card project-card featured',
     tag: '● En ligne · Angular',
     benefit: 'Trouvez une recette et passez en cuisine sans friction.',
@@ -113,7 +113,7 @@ export const PROJECTS: Project[] = [
       href: 'https://chef-compass.fr/',
       external: true,
       thumbClass: 'thumb',
-      images: [{ src: 'assets/images/chefcompass-premium.webp', alt: 'Chefs en cuisine, visuel premium ChefCompass' }],
+      images: [{ src: 'assets/images/chefcompass-premium.webp', alt: 'Chefs en cuisine, visuel premium Chefs' Compass' }],
     },
     actions: [
       { label: 'Voir le site déployé ↗', href: 'https://chef-compass.fr/', className: 'btn primary', external: true },
