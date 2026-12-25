@@ -68,12 +68,6 @@ const dots = (): MockElement => ({
   children: [{ tag: 'span' }, { tag: 'span' }, { tag: 'span' }],
 });
 
-const gameMatchImages = (prefix: string): ProjectImage[] => [
-  { src: 'assets/images/gamematch-accueil-direction-a.jpg', alt: prefix + 'Accueil' },
-  { src: 'assets/images/gamematch-profil-direction-a.jpg', alt: prefix + 'Profil gamer' },
-  { src: 'assets/images/gamematch-recherche-direction-a.jpg', alt: prefix + 'Recherche' },
-];
-
 export const BRAND = 'Arturo Pimentel';
 
 export const NAV_LINKS: LinkAction[] = [
@@ -121,25 +115,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    title: 'GameMatch-iOS', techLine: 'Swift/SwiftUI',
-    cardClass: 'card project-card gamematch-card',
-    tag: 'iOS · SwiftUI',
-    benefit: 'Rencontrer des joueurs compatibles, sans swipe interminable.',
-    description: 'Profils clairs et recherche ciblée pour former une équipe en quelques gestes.',
-    chips: ['Accueil', 'Profil gamer', 'Recherche'],
-    visual: {
-      href: '#gamematch-demo',
-      thumbClass: 'thumb gamematch-thumb',
-      triptych: true,
-      images: gameMatchImages('GameMatch, écran '),
-    },
-    actions: [
-      { label: 'Voir la démo', href: '#gamematch-demo', className: 'btn primary' },
-      { label: 'Code', href: 'https://github.com/ArPimentel/GameMatch-iOS', className: 'btn ghost', external: true },
-    ],
-  },
-  {
-    title: 'Portfolio', techLine: 'Angular/TypeScript/RxJS/Anime.js',
+        title: 'Portfolio', techLine: 'Angular/TypeScript/RxJS/Anime.js',
     cardClass: 'card project-card',
     tag: 'Angular · GitHub Pages',
     benefit: 'Ce site : rapide, responsive, déployé en continu.',
@@ -307,50 +283,8 @@ export const SHOWCASES: Showcase[] = [
       },
     ],
   },
-  {
-    cardClass: 'card gamematch-card',
-    href: '#gamematch-demo',
-    ariaLabel: 'Voir les maquettes GameMatch-iOS',
-    thumbClass: 'thumb gamematch-thumb',
-    triptych: true,
-    images: gameMatchImages('Maquette GameMatch-iOS : ').map((image) => ({
-      ...image,
-      width: 430,
-      height: 894,
-    })),
-    caption: 'Maquettes GameMatch-iOS · Voir les écrans ↓',
-    tag: 'GameMatch-iOS · SwiftUI',
-    title: 'Maquettes Direction A',
-    description:
-      'Accueil, profil gamer et recherche, design clair standardisé sur tous les écrans dans Figma.',
-    links: [
-      { label: 'Voir les écrans ↓', href: '#gamematch-demo' },
-      { label: 'Code GitHub', href: 'https://github.com/ArPimentel/GameMatch-iOS', external: true },
-      {
-        label: 'Maquettes Figma',
-        href: 'https://www.figma.com/design/ZpzlvuDNwaSvDBlAj35oMz/GameMatch-V2-%E2%80%94-Direction-A-clair-rafra%C3%AEchi',
-        external: true,
-      },
-    ],
-  },
-];
 
 export const PHONE_SCREENS: PhoneScreen[] = [
-  {
-    src: 'assets/images/gamematch-accueil-direction-a.jpg',
-    alt: 'Maquette GameMatch-iOS : Accueil',
-    caption: 'Accueil',
-  },
-  {
-    src: 'assets/images/gamematch-profil-direction-a.jpg',
-    alt: 'Maquette GameMatch-iOS : Profil gamer',
-    caption: 'Profil gamer',
-  },
-  {
-    src: 'assets/images/gamematch-recherche-direction-a.jpg',
-    alt: 'Maquette GameMatch-iOS : Recherche',
-    caption: 'Recherche',
-  },
 ];
 
 export const TIMELINE: TimelineItem[] = [

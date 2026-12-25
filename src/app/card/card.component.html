@@ -8,7 +8,7 @@
     </div>
   </ng-template>
   <ng-template #visualContent>
-    <span *ngIf="project.visual.triptych; else singleVisual" class="gamematch-triptych">
+    <span *ngIf="project.visual.triptych; else singleVisual" class="project-triptych">
       <img *ngFor="let image of project.visual.images" [src]="image.src" [alt]="image.alt" />
     </span>
     <ng-template #singleVisual>

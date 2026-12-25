@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { PhoneScreen, PHONE_SCREENS, Showcase, SHOWCASES } from '../data/portfolio.data';
+import { Showcase, SHOWCASES } from '../data/portfolio.data';
 
 @Component({
   selector: 'app-showcase',
@@ -9,5 +9,5 @@ import { PhoneScreen, PHONE_SCREENS, Showcase, SHOWCASES } from '../data/portfol
 })
 export class ShowcaseComponent {
   readonly showcases: Showcase[] = SHOWCASES;
-  readonly screens: PhoneScreen[] = PHONE_SCREENS;
+  
 }
