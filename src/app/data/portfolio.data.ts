@@ -287,7 +287,7 @@ export const SHOWCASES: Showcase[] = [
 ];
 
 export const PHONE_SCREENS: PhoneScreen[] = [
-];];
+];;
 
 export const TIMELINE: TimelineItem[] = [
   { title: 'Wild Code School', detail: 'Java, 2023' },
