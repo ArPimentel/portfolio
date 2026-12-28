@@ -123,8 +123,8 @@ export const PROJECTS: Project[] = [
     chips: ['SwiftUI', 'Swipe', 'Messages'],
     visual: {
       href: 'https://github.com/ArPimentel/GameMatch-iOS', external: true,
-      thumbClass: 'thumb visual visual-code', ariaHidden: true,
-      mock: { tag: 'div', className: 'mock mock-code', children: [dots(), { tag: 'strong', text: 'GameMatch' }, { tag: 'code', text: 'Vente · Location · Échange' }, { tag: 'code', text: 'Accueil · Gamers · Publier · Messages · Profil' }] },
+      thumbClass: 'thumb',
+      images: [{ src: 'assets/images/gamematch-maquettes.svg', alt: 'Maquettes GameMatch sombre violet et cyan : Accueil, Recherche, Profil, Messages' }],
     },
     actions: [{ label: 'Code iOS ↗', href: 'https://github.com/ArPimentel/GameMatch-iOS', className: 'btn primary', external: true }],
   },
