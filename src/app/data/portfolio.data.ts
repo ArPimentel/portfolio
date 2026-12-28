@@ -122,11 +122,14 @@ export const PROJECTS: Project[] = [
     description: 'Application iPhone sombre violet/cyan : bibliothèque de jeux, swipe gamers, messages, profil et paiement simulé.',
     chips: ['SwiftUI', 'Swipe', 'Messages'],
     visual: {
-      href: 'https://github.com/ArPimentel/GameMatch-iOS', external: true,
+      href: 'https://www.figma.com/design/FDrgdikoE2zmB4xv2bNoTD/GameMatch-V2---iPhone-14?node-id=5236-1710&p=f', external: true,
       thumbClass: 'thumb',
       images: [{ src: 'assets/images/gamematch-maquettes.svg', alt: 'Maquettes GameMatch sombre violet et cyan : Accueil, Recherche, Profil, Messages' }],
     },
-    actions: [{ label: 'Code iOS ↗', href: 'https://github.com/ArPimentel/GameMatch-iOS', className: 'btn primary', external: true }],
+    actions: [
+      { label: 'Ouvrir les maquettes Figma ↗', href: 'https://www.figma.com/design/FDrgdikoE2zmB4xv2bNoTD/GameMatch-V2---iPhone-14?node-id=5236-1710&p=f', className: 'btn primary', external: true },
+      { label: 'Code iOS ↗', href: 'https://github.com/ArPimentel/GameMatch-iOS', className: 'btn ghost', external: true },
+    ],
   },
   {
         title: 'Portfolio', techLine: 'Angular/TypeScript/RxJS/Anime.js',
