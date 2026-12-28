@@ -115,6 +115,20 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    title: 'GameMatch', techLine: 'Swift/SwiftUI · iOS',
+    cardClass: 'card project-card',
+    tag: 'iOS · SwiftUI',
+    benefit: 'Trouver des gamers près de chez soi, vendre, louer et échanger des jeux.',
+    description: 'Application iPhone sombre violet/cyan : bibliothèque de jeux, swipe gamers, messages, profil et paiement simulé.',
+    chips: ['SwiftUI', 'Swipe', 'Messages'],
+    visual: {
+      href: 'https://github.com/ArPimentel/GameMatch-iOS', external: true,
+      thumbClass: 'thumb',
+      images: [{ src: 'assets/images/gamematch-maquettes.svg', alt: 'Maquettes GameMatch sombre violet et cyan : Accueil, Recherche, Profil, Messages' }],
+    },
+    actions: [{ label: 'Code iOS ↗', href: 'https://github.com/ArPimentel/GameMatch-iOS', className: 'btn primary', external: true }],
+  },
+  {
         title: 'Portfolio', techLine: 'Angular/TypeScript/RxJS/Anime.js',
     cardClass: 'card project-card',
     tag: 'Angular · GitHub Pages',
