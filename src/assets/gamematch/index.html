@@ -622,6 +622,16 @@ html,body{overscroll-behavior:none}
 .hero{padding:18px}
 .hero h4{font-size:22px}
 }
+
+.beta-box{margin-top:18px;border:1px solid rgba(34,211,238,.45);border-radius:18px;padding:16px;background:linear-gradient(160deg,rgba(124,58,237,.22),rgba(34,211,238,.08));text-align:left}
+.beta-box h3{margin:0 0 6px;font-size:18px}.beta-box p{color:var(--muted2);font-size:13px;line-height:1.5;margin:0 0 12px}
+.beta-counters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.beta-counters div{background:rgba(0,0,0,.28);border-radius:12px;padding:10px 6px;text-align:center}
+.beta-counters b{display:block;font-size:20px;color:#22d3ee}.beta-counters span{font-size:11px;color:var(--muted2)}
+.beta-check{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.4;margin:11px 0}.beta-check input{width:20px;height:20px;flex:0 0 auto;accent-color:#7c3aed}
+.beta-box select,.beta-box textarea{width:100%;box-sizing:border-box;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.3);color:#fff;padding:12px;font:inherit}
+.beta-status{font-size:13px;line-height:1.5;margin-top:10px;color:#a5f3fc;min-height:20px}
+#betaAdmin{display:none;margin-top:14px;border-top:1px solid rgba(255,255,255,.16);padding-top:12px;font-size:13px;line-height:1.6}
+#betaAdmin progress{width:100%;height:14px;accent-color:#22d3ee}
 </style>
 </head>
 <body>
@@ -689,7 +699,36 @@ html,body{overscroll-behavior:none}
         </div>
         <button class="btn btn-primary" type="submit" id="entryBtn">Créer mon compte et entrer →</button>
       </form>
-      <p class="entry-note">Prévisualisation web — pas la compilation iOS.<br>Données de démonstration, aucun compte réel créé.</p>
+      <p class="entry-note">Prévisualisation web — pas la compilation iOS.<br>La démo ci-dessus ne crée aucun compte. La bêta ci-dessous, elle, est réelle et gratuite.</p>
+      <section class="beta-box" aria-labelledby="betaTitle">
+        <h3 id="betaTitle">🎮 Bêta gratuite — Lille d’abord</h3>
+        <p>Inscris-toi pour tester en vrai, donner ton retour et échanger près de chez toi. Aucun mot de passe, aucun paiement. Ton e-mail sert seulement à la bêta.</p>
+        <div class="beta-counters" aria-label="Compteurs bêta">
+          <div><b id="countInscriptions">–</b><span>inscrits bêta</span></div>
+          <div><b id="countIphone">–</b><span>demandent iPhone</span></div>
+          <div><b id="countEchanges">–</b><span>prêts à échanger à Lille</span></div>
+        </div>
+        <form id="betaForm">
+          <div class="field"><label for="betaPseudo">Ton pseudo gamer</label><input id="betaPseudo" name="pseudo" required maxlength="40" autocomplete="nickname" placeholder="Ex. PixelLille"></div>
+          <div class="field"><label for="betaEmail">E-mail</label><input id="betaEmail" name="email" type="email" required autocomplete="email" placeholder="toi@exemple.fr"></div>
+          <div class="field"><label for="betaVille">Ta zone</label><select id="betaVille" name="ville"><option>Lille</option><option>Métropole lilloise</option><option>Autre ville</option></select></div>
+          <div class="field"><label for="betaConsole">Console principale</label><select id="betaConsole" name="console"><option>PS5</option><option>Nintendo Switch</option><option>Xbox</option><option>PC</option><option>Autre</option></select></div>
+          <label class="beta-check"><input id="betaIphone" type="checkbox"><span>Je veux la vraie app <b>iPhone</b> quand elle sortira.</span></label>
+          <label class="beta-check"><input id="betaEchange" type="checkbox"><span>Je suis prêt(e) à <b>vendre, louer ou échanger</b> un jeu à Lille / dans la métropole.</span></label>
+          <div class="field"><label for="betaRetour">Ton retour ou le jeu que tu cherches (optionnel)</label><textarea id="betaRetour" name="retour" rows="3" maxlength="600" placeholder="Ex. Je cherche Mario Kart sur Switch, échange possible à Lille."></textarea></div>
+          <label class="beta-check"><input id="betaConsent" type="checkbox" required><span>J’accepte d’être contacté(e) pour la bêta GameMatch. Pas de spam, désinscription sur simple demande.</span></label>
+          <input type="text" id="betaHoney" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+          <button class="btn btn-primary" type="submit" id="betaBtn">Rejoindre la bêta gratuite →</button>
+          <div class="beta-status" id="betaStatus" role="status"></div>
+        </form>
+        <div id="betaAdmin">
+          <b>Suivi bêta (seuil Mac + Apple)</b><br>
+          Actifs (appareils/jours) : <b id="countActifs">–</b> · Retours : <b id="countRetours">–</b><br>
+          Objectif décision : 100 à 200 actifs + demandes iPhone + échanges réels à Lille.
+          <progress id="betaProgress" max="200" value="0"></progress>
+          <span id="betaDecision">En dessous de 100 actifs : on continue gratuit, aucun achat Mac/Apple.</span>
+        </div>
+      </section>
     </section>
 
     <!-- APP -->
@@ -3455,6 +3494,46 @@ function openNearbyFromProfile(){
 /* Init */
 renderHome();renderSearchControls();renderResults();renderGamers();renderConvs();renderProfile();renderWallet();renderReportCats();renderBlocked();renderNearby();renderSwipe();renderProfileMap();
 $("favDot").hidden=favorites.size===0;
+</script>
+
+<script>
+(function(){
+ var NS="arpimentel-gamematch-beta-2026", API="https://abacus.jasoncameron.dev";
+ function getCount(key,id){fetch(API+"/get/"+NS+"/"+key).then(function(r){return r.json()}).then(function(d){var e=document.getElementById(id);if(e)e.textContent=(d&&typeof d.value==="number")?d.value:0;if(key==="actifs")updateDecision(d&&d.value||0)}).catch(function(){var e=document.getElementById(id);if(e)e.textContent="0"})}
+ function hit(key){return fetch(API+"/hit/"+NS+"/"+key).then(function(r){return r.json()}).catch(function(){return null})}
+ function refresh(){getCount("inscriptions","countInscriptions");getCount("demandes-iphone","countIphone");getCount("echanges-lille","countEchanges");getCount("actifs","countActifs");getCount("retours","countRetours")}
+ function updateDecision(actifs){var bar=document.getElementById("betaProgress");if(bar)bar.value=Math.min(actifs,200);var t=document.getElementById("betaDecision");if(!t)return;t.textContent=actifs>=200?"Seuil haut atteint : décider Mac + Apple Developer.":actifs>=100?"Seuil bas atteint : vérifier demandes iPhone et échanges réels avant Mac + Apple.":"En dessous de 100 actifs : on continue gratuit, aucun achat Mac/Apple."}
+ if(new URLSearchParams(location.search).get("suivi")==="beta"){var a=document.getElementById("betaAdmin");if(a)a.style.display="block"}
+ refresh();
+ try{var today=new Date().toISOString().slice(0,10);if(localStorage.getItem("gm-beta-actif")!==today){localStorage.setItem("gm-beta-actif",today);hit("actifs").then(refresh)}}catch(e){}
+ var form=document.getElementById("betaForm");if(!form)return;
+ form.addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var status=document.getElementById("betaStatus"),btn=document.getElementById("betaBtn");
+  if(document.getElementById("betaHoney").value)return;
+  var email=document.getElementById("betaEmail").value.trim().toLowerCase();
+  try{if(localStorage.getItem("gm-beta-inscrit")===email){status.textContent="Tu es déjà inscrit(e) avec cet e-mail sur cet appareil. Merci !";return}}catch(e){}
+  btn.disabled=true;btn.textContent="Envoi en cours…";status.textContent="";
+  var payload={_subject:"[GameMatch Bêta] Nouvelle inscription",_template:"table",pseudo:document.getElementById("betaPseudo").value.trim(),email:email,ville:document.getElementById("betaVille").value,console:document.getElementById("betaConsole").value,demande_iphone:document.getElementById("betaIphone").checked?"OUI":"non",echange_lille:document.getElementById("betaEchange").checked?"OUI":"non",retour:document.getElementById("betaRetour").value.trim(),consentement:"oui",source:"demo-github-pages"};
+  fetch("https://formsubmit.co/ajax/pimentel.arturo@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)})
+  .then(function(r){return r.json()})
+  .then(function(d){
+    var ok=d&&(d.success===true||d.success==="true");
+    var activation=d&&String(d.message||"").toLowerCase().indexOf("activation")>-1;
+    if(!ok&&!activation)throw new Error((d&&d.message)||"Envoi refusé");
+    var jobs=[hit("inscriptions")];
+    if(payload.demande_iphone==="OUI")jobs.push(hit("demandes-iphone"));
+    if(payload.echange_lille==="OUI"&&payload.ville!=="Autre ville")jobs.push(hit("echanges-lille"));
+    if(payload.retour)jobs.push(hit("retours"));
+    return Promise.all(jobs).then(function(){
+      try{localStorage.setItem("gm-beta-inscrit",email)}catch(e){}
+      status.textContent=activation?"Inscription reçue et gardée. Arturo doit cliquer une fois le lien d’activation reçu par e-mail pour la recevoir dans sa boîte. Merci !":"Inscription bêta confirmée. Merci ! Tu seras contacté(e) pour tester et échanger à Lille.";
+      btn.textContent="Inscrit(e) ✓";refresh();
+    });
+  })
+  .catch(function(err){btn.disabled=false;btn.textContent="Rejoindre la bêta gratuite →";status.textContent="L’envoi n’a pas abouti ("+err.message+"). Réessaie dans un instant, ton inscription n’est pas perdue si tu réessaies."});
+ });
+})();
 </script>
 </body>
 </html>
