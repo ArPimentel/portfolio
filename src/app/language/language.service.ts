@@ -4,13 +4,13 @@ import { BehaviorSubject } from 'rxjs';
 export type Lang = 'fr' | 'es';
 
 const TITLES: Record<Lang, string> = {
-  fr: 'Arturo Pimentel — Support informatique N1 FR/ES · Lille',
-  es: 'Arturo Pimentel — Soporte informático N1 FR/ES · Lille',
+  fr: 'Arturo Pimentel — Support informatique N1 bilingue FR/ES · Lille',
+  es: 'Arturo Pimentel — Soporte informático N1 bilingüe FR/ES · Lille',
 };
 
 const DESCRIPTIONS: Record<Lang, string> = {
-  fr: "Portfolio d'Arturo Pimentel, support informatique N1 bilingue français-espagnol à Lille : Chefs' Compass, ScheduleMaster.",
-  es: "Portafolio de Arturo Pimentel, soporte informático N1 bilingüe francés-español en Lille: Chefs' Compass, ScheduleMaster.",
+  fr: "Portfolio d'Arturo Pimentel, support informatique N1 bilingue français-espagnol à Lille. Professionnel de la restauration en reconversion informatique : Chefs' Compass, Pixolien, ScheduleMaster.",
+  es: "Portafolio de Arturo Pimentel, soporte informático N1 bilingüe francés-español en Lille. Profesional de la restauración en reconversión informática: Chefs' Compass, Pixolien, ScheduleMaster.",
 };
 
 @Injectable({ providedIn: 'root' })
