@@ -118,8 +118,8 @@ export const PROJECTS: Project[] = [
     title: 'Pixolien', techLine: 'Swift/SwiftUI · iOS',
     cardClass: 'card project-card',
     tag: 'iOS · SwiftUI',
-    benefit: 'Trouver des gamers près de chez soi, vendre, louer et échanger des jeux.',
-    description: 'Application iPhone sombre violet/cyan : bibliothèque de jeux, swipe gamers, messages, profil et paiement simulé.',
+    benefit: 'Pas une boutique : une communauté de gamers qui vendent, louent, achètent et échangent leurs jeux entre eux.',
+    description: 'Swipe les gamers près de chez toi, matchez, discutez, puis retrouvez-vous pour vendre, louer, acheter ou échanger. Bêta gratuite à Lille d’abord ; démo web, paiement simulé.',
     chips: ['SwiftUI', 'Swipe', 'Messages'],
     visual: {
       href: 'https://www.figma.com/design/FDrgdikoE2zmB4xv2bNoTD/GameMatch-V2---iPhone-14?node-id=5236-1710&p=f', external: true,
@@ -370,8 +370,8 @@ const PROJECT_TEXTS_ES = [
   },
   {
     tag: 'iOS · SwiftUI',
-    benefit: 'Encontrar jugadores cerca de ti, vender, alquilar e intercambiar juegos.',
-    description: 'Aplicación iPhone oscura violeta/cian: biblioteca de juegos, swipe de jugadores, mensajes, perfil y pago simulado.',
+    benefit: 'No es una tienda: una comunidad de gamers que venden, alquilan, compran e intercambian sus juegos entre ellos.',
+    description: 'Desliza gamers cerca de ti, haz match, conversa y queda para vender, alquilar, comprar o intercambiar. Beta gratuita primero en Lille; demo web, pago simulado.',
     chips: ['SwiftUI', 'Swipe', 'Mensajes'],
     alt: 'Maquetas de Pixolien en violeta oscuro y cian: Inicio, Búsqueda, Perfil, Mensajes',
     actions: ['Demo Pixolien ↗', 'Abrir las maquetas de Figma ↗', 'Código iOS ↗'],
