@@ -427,7 +427,26 @@ linear-gradient(160deg,#150a3d,#0b0620 70%)}
 .swipe-actions{display:flex;gap:14px;justify-content:center;margin-top:16px}
 .swipe-btn{width:72px;height:72px;min-height:72px;border-radius:50%;font-size:30px;display:grid;place-items:center;border:2px solid var(--line);background:var(--card)}
 .swipe-btn.pass{color:#fb7185}.swipe-btn.match{color:#04202b;background:linear-gradient(140deg,var(--ok),var(--cyan));border-color:transparent;box-shadow:0 16px 34px rgba(52,211,153,.4)}
-.swipe-hint{text-align:center;color:var(--muted2);font-size:12.5px;margin-top:10px}
+.swipe-hint{text-align:center;color:var(--muted2);font-size:12.5px;margin-top:10px;line-height:1.5}
+.swipe-card:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.swipe-tap{position:absolute;right:14px;bottom:14px;z-index:3;background:rgba(7,3,26,.85);border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:900;font-size:13px;padding:10px 14px;border-radius:999px}
+.preview-hero{text-align:center;background:linear-gradient(160deg,#2e1065,#171038 65%);border:1px solid var(--line);border-radius:28px;padding:24px 18px}
+.preview-hero .avatar{width:92px;height:92px;border-radius:30px;font-size:40px;margin:0 auto 12px}
+.preview-hero h4{font-size:27px;margin:0 0 5px}
+.preview-hero p{color:var(--muted);margin:0;line-height:1.55}
+.preview-sec{margin-top:20px}
+.preview-sec h5{font-size:17px;margin:0 0 9px}
+.preview-sec p{color:var(--muted);line-height:1.6;margin:0}
+.preview-tags{display:flex;flex-wrap:wrap;gap:8px}
+.preview-tags span{background:rgba(34,211,238,.13);color:#a5f3fc;border:1px solid rgba(34,211,238,.28);border-radius:999px;padding:8px 12px;font-weight:850;font-size:13.5px}
+.preview-tags.tastes span{background:rgba(168,85,247,.16);color:#e9d5ff;border-color:rgba(168,85,247,.4)}
+.preview-games{display:grid;gap:9px}
+.preview-game{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.preview-game i{font-style:normal;font-size:24px;width:44px;height:44px;border-radius:13px;background:var(--card2);display:grid;place-items:center;flex:none}
+.preview-game b{display:block}.preview-game small{color:var(--muted)}
+.preview-game i .gm-logo{width:36px;height:auto}
+.preview-privacy{display:flex;gap:11px;align-items:flex-start;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.35);border-radius:18px;padding:14px;margin-top:20px;line-height:1.5;font-size:14px;color:#cffafe}
+.preview-privacy b{color:#fff}
 .match-panel{text-align:center;background:linear-gradient(160deg,#2e1065,#171038 65%);border:1px solid rgba(52,211,153,.5);border-radius:28px;padding:22px 18px}
 .match-panel .duo{display:flex;justify-content:center;align-items:center;gap:0;margin-bottom:12px}
 .match-panel .duo .avatar{width:78px;height:78px;border-radius:50%;font-size:32px;border:3px solid #fff}
@@ -751,11 +770,11 @@ html,body{overscroll-behavior:none}
           </div>
           <div id="gamerList"></div>
           <div id="swipeView" hidden>
-            <div class="notice">♥ <b>Swipe à droite</b> pour matcher, <b>à gauche</b> pour passer. Avant le match, les détails sont limités : zone approximative et plateformes seulement. Après <b>validation mutuelle</b>, ses jeux précis, son point de rencontre et le plan de zone se débloquent.</div>
+            <div class="notice">👆 <b>Touche une carte</b> pour voir son aperçu : bio, consoles, jeux préférés, goûts, ce qu’il/elle cherche, réputation et zone approximative. <b>Swipe à droite</b> pour matcher, <b>à gauche</b> pour passer. Avant le match : <b>jamais d’adresse exacte, de téléphone ni de lieu précis</b>.</div>
             <div id="swipeArea"></div>
           </div>
           <div id="nearbyView" hidden>
-            <div class="notice">🕶️ <b>Zones approximatives seulement.</b> GameMatch montre une zone large (quartier) et une distance arrondie en km — <b>jamais une adresse exacte, jamais de GPS en direct</b>. Le point de rencontre, c’est vous qui le choisissez, dans un lieu public.</div>
+            <div class="notice">🕶️ <b>Zones approximatives seulement.</b> GameMatch montre une zone large (quartier) et une distance arrondie en km — <b>jamais une adresse exacte, un téléphone, un lieu précis ni de GPS en direct avant match</b>. Le point de rencontre se choisit ensemble après validation mutuelle, dans un lieu public.</div>
             <div class="seg-label" style="margin-top:4px">Rayon autour de la zone</div>
             <div class="chip-row" id="radiusChips" style="margin-bottom:14px">
               <button class="chip" data-radius="2" onclick="setRadius(this)">2 km</button>
@@ -809,7 +828,7 @@ html,body{overscroll-behavior:none}
 
           <div class="profile-map-card">
             <h4>🗺️ Ta zone approximative</h4>
-            <p>Les gamers près de toi, en zone large seulement — jamais ton adresse exacte. Le 🤝 est ton point de rencontre choisi, dans un lieu public.</p>
+            <p>Les gamers près de toi, en zone large seulement — jamais ton adresse exacte. Le point de rencontre se choisit après match, dans un lieu public.</p>
             <div id="profileMap"></div>
             <button class="btn btn-ghost" onclick="openNearbyFromProfile()">Voir les gamers à proximité →</button>
           </div>
@@ -874,6 +893,20 @@ html,body{overscroll-behavior:none}
       <div class="sheet-foot two">
         <button class="btn btn-ghost" onclick="writeToGamer()">💬 Écrire</button>
         <button class="btn btn-primary" onclick="proposeToGamer()">🔁 Proposer un échange</button>
+      </div>
+    </section>
+
+    <!-- APERÇU PROFIL SWIPE (avant match : aucune coordonnée précise) -->
+    <section class="sheet" id="swipePreviewSheet" aria-label="Aperçu du profil gamer">
+      <div class="sheet-head">
+        <button class="back-btn" onclick="closeSwipePreview()" aria-label="Retour au swipe">‹</button>
+        <h4>Aperçu du profil</h4>
+        <button class="mini-btn" onclick="closeSwipePreview()">Retour au swipe</button>
+      </div>
+      <div class="sheet-body" id="swipePreviewBody"></div>
+      <div class="sheet-foot two">
+        <button class="btn btn-ghost" id="swipePreviewPass" onclick="swipePreviewDecision(false)">✕ Passer</button>
+        <button class="btn btn-primary" id="swipePreviewMatch" onclick="swipePreviewDecision(true)">♥ Matcher</button>
       </div>
     </section>
 
@@ -1650,14 +1683,14 @@ var games=[
 {id:12,title:"Forza Horizon 5",platform:"Xbox",type:"Échange",price:0,period:"",cat:"Course",age:"7+",state:"Comme neuf",seller:"Yahiko_Pain",rating:"4,8",dist:"2,4 km · Paris",glyph:"🚗",c1:"#7c2d12",c2:"#db2777",desc:"Échange contre un jeu Xbox ou PS5. Caution 200 € prévue.",availFrom:"2027-01-08",availTo:"2027-01-21",availDays:["2027-01-08","2027-01-09","2027-01-13","2027-01-16","2027-01-20","2027-01-21"]}
 ];
 var gamers=[
-{name:"PixelNina",age:27,city:"Lyon",rating:"4,9",exchanges:28,platforms:["PS5","Nintendo Switch"],bio:"Fan de plateforme et de jeux d’aventure. Membre vérifié, échanges en lieu public à Lyon.",glyph:"P",c1:"#db2777",c2:"#7c3aed",games:[13],favGames:[2,7],zone:"Lyon centre (zone approx.)",distKm:2.1,angle:-20,meet:"Place Bellecour, Lyon",verified:true},
-{name:"Mika_Games",age:28,city:"Lille",rating:"5,0",exchanges:48,platforms:["Nintendo Switch","PS5","Xbox"],bio:"Collectionneuse et grande fan de Zelda. Échanges rapides à Lille centre, toujours ponctuelle.",glyph:"M",c1:"#db2777",c2:"#7c3aed",games:[1,6,9],favGames:[2,7],zone:"Lille centre (zone approx.)",distKm:1.2,angle:-35,meet:"Grand-Place de Lille"},
-{name:"Yahiko_Pain",age:26,city:"Paris",rating:"4,8",exchanges:21,platforms:["Nintendo Switch","PS5","PC"],bio:"Zelda est mon jeu de cœur. Je loue et j’échange pour découvrir de nouveaux mondes.",glyph:"Y",c1:"#7c3aed",c2:"#0891b2",games:[2,8,12],favGames:[1,11],zone:"Paris nord (zone approx.)",distKm:2.4,angle:40,meet:"Parvis de la Gare du Nord, Paris"},
-{name:"Jean_Bon",age:30,city:"Marseille",rating:"4,9",exchanges:32,platforms:["PS5","Nintendo Switch","PC"],bio:"Fan de jeux d’action et de rétro. J’échange volontiers le week-end.",glyph:"J",c1:"#f59e0b",c2:"#db2777",games:[3,5,10],favGames:[8,2],zone:"Marseille centre (zone approx.)",distKm:3.1,angle:150,meet:"Vieux-Port de Marseille"},
-{name:"Léa_Play",age:24,city:"Lille",rating:"4,7",exchanges:17,platforms:["Nintendo Switch","Xbox"],bio:"Mario Kart, Pokémon et soirées entre amis. Prête pour un match ?",glyph:"L",c1:"#0891b2",c2:"#059669",games:[4,7,11],favGames:[6,2],zone:"Lille centre (zone approx.)",distKm:0.8,angle:115,meet:"Grand-Place de Lille"},
-{name:"Sofia_Pixel",age:27,city:"Marseille",rating:"4,9",exchanges:26,platforms:["Nintendo Switch","PS5"],bio:"Aventure et coop, échanges au Vieux-Port le week-end.",glyph:"S",c1:"#db2777",c2:"#f59e0b",games:[],favGames:[2,7],zone:"Marseille Vieux-Port (zone approx.)",distKm:1.6,angle:-70,meet:"Vieux-Port de Marseille"},
-{name:"Karim_Retro",age:34,city:"Marseille",rating:"4,8",exchanges:41,platforms:["Rétro","PS2","PC"],bio:"Collection rétro, Mega Drive et PS2. Échanges en lieu public, toujours.",glyph:"K",c1:"#065f46",c2:"#84cc16",games:[],favGames:[4,5],zone:"Marseille gare (zone approx.)",distKm:4.2,angle:200,meet:"Parvis de la Gare Saint-Charles, Marseille"},
-{name:"Nina_Switch",age:23,city:"Paris",rating:"5,0",exchanges:14,platforms:["Nintendo Switch"],bio:"Mario Kart et Pokémon, partante pour échanger près d’une gare.",glyph:"N",c1:"#7c3aed",c2:"#f472b6",games:[],favGames:[7,11],zone:"Paris est (zone approx.)",distKm:3.4,angle:250,meet:"Parvis de la Gare de Lyon, Paris"}
+{name:"PixelNina",age:27,city:"Lyon",rating:"4,9",exchanges:28,platforms:["PS5","Nintendo Switch"],bio:"Fan de plateforme et de jeux d’aventure, échanges en lieu public.",tastes:["Plateforme","Aventure","Coop"],looking:"Échanger ou louer des jeux de plateforme et d’aventure sur PS5 et Nintendo Switch.",glyph:"P",c1:"#db2777",c2:"#7c3aed",games:[13],favGames:[2,7],zone:"Lyon centre (zone approx.)",distKm:2.1,angle:-20,meet:"Place Bellecour, Lyon",verified:true},
+{name:"Mika_Games",age:28,city:"Lille",rating:"5,0",exchanges:48,platforms:["Nintendo Switch","PS5","Xbox"],bio:"Collectionneuse et grande fan de Zelda, toujours ponctuelle.",tastes:["Aventure","RPG","Course"],looking:"Des jeux d’aventure sur Nintendo Switch et PS5, en échange ou en location.",glyph:"M",c1:"#db2777",c2:"#7c3aed",games:[1,6,9],favGames:[2,7],zone:"Lille centre (zone approx.)",distKm:1.2,angle:-35,meet:"Grand-Place de Lille"},
+{name:"Yahiko_Pain",age:26,city:"Paris",rating:"4,8",exchanges:21,platforms:["Nintendo Switch","PS5","PC"],bio:"Zelda est mon jeu de cœur. Je loue et j’échange pour découvrir de nouveaux mondes.",tastes:["Aventure","Action","Course"],looking:"De nouveaux mondes à explorer sur Switch, PS5 et PC, en location ou échange.",glyph:"Y",c1:"#7c3aed",c2:"#0891b2",games:[2,8,12],favGames:[1,11],zone:"Paris nord (zone approx.)",distKm:2.4,angle:40,meet:"Parvis de la Gare du Nord, Paris"},
+{name:"Jean_Bon",age:30,city:"Marseille",rating:"4,9",exchanges:32,platforms:["PS5","Nintendo Switch","PC"],bio:"Fan de jeux d’action et de rétro. J’échange volontiers le week-end.",tastes:["Action","Rétro","Sport"],looking:"Des jeux d’action PS5 et des classiques rétro à échanger.",glyph:"J",c1:"#f59e0b",c2:"#db2777",games:[3,5,10],favGames:[8,2],zone:"Marseille centre (zone approx.)",distKm:3.1,angle:150,meet:"Vieux-Port de Marseille"},
+{name:"Léa_Play",age:24,city:"Lille",rating:"4,7",exchanges:17,platforms:["Nintendo Switch","Xbox"],bio:"Mario Kart, Pokémon et soirées entre amis. Prête pour un match ?",tastes:["Course","Aventure","Soirées coop"],looking:"Des jeux Switch et Xbox à échanger pour jouer entre amis.",glyph:"L",c1:"#0891b2",c2:"#059669",games:[4,7,11],favGames:[6,2],zone:"Lille centre (zone approx.)",distKm:0.8,angle:115,meet:"Grand-Place de Lille"},
+{name:"Sofia_Pixel",age:27,city:"Marseille",rating:"4,9",exchanges:26,platforms:["Nintendo Switch","PS5"],bio:"Aventure et coop, échanges le week-end en lieu public.",tastes:["Aventure","Coop","Plateforme"],looking:"Des jeux d’aventure et de coop sur Switch et PS5, en échange ou location.",glyph:"S",c1:"#db2777",c2:"#f59e0b",games:[],favGames:[2,7],zone:"Marseille sud (zone approx.)",distKm:1.6,angle:-70,meet:"Vieux-Port de Marseille"},
+{name:"Karim_Retro",age:34,city:"Marseille",rating:"4,8",exchanges:41,platforms:["Rétro","PS2","PC"],bio:"Collection rétro, Mega Drive et PS2. Échanges en lieu public, toujours.",tastes:["Rétro","Arcade","Action"],looking:"Des classiques rétro et PS2 à échanger ou à découvrir.",glyph:"K",c1:"#065f46",c2:"#84cc16",games:[],favGames:[4,5],zone:"Marseille nord (zone approx.)",distKm:4.2,angle:200,meet:"Parvis de la Gare Saint-Charles, Marseille"},
+{name:"Nina_Switch",age:23,city:"Paris",rating:"5,0",exchanges:14,platforms:["Nintendo Switch"],bio:"Mario Kart et Pokémon, partante pour échanger en lieu public.",tastes:["Course","Aventure","Familial"],looking:"Des jeux Nintendo Switch familiaux, en échange ou location.",glyph:"N",c1:"#7c3aed",c2:"#f472b6",games:[],favGames:[7,11],zone:"Paris est (zone approx.)",distKm:3.4,angle:250,meet:"Parvis de la Gare de Lyon, Paris"}
 ];
 var convs=[
 {name:"Mika_Games",preview:"Parfait, on se retrouve samedi à Lille centre ?",time:"09:41",unread:2,glyph:"M",c1:"#db2777",c2:"#7c3aed",
@@ -3152,14 +3185,26 @@ function selectNearby(name){selectedNearby=name;renderNearby()}
 function renderNearbyDetail(){
  var g=gamerByName(selectedNearby);
  if(!g){$("nearbyDetail").innerHTML="";return}
+ /* Avant validation mutuelle : zone approximative seulement, aucun lieu précis. */
+ var matched=typeof swipeMatched!=="undefined"&&swipeMatched.has(g.name);
+ var head='<div class="nearby-card">'
+   +'<h5>'+esc(g.name)+' · ≈ '+kmLabel(g.distKm)+'</h5>'
+   +'<p>📍 '+esc(g.zone)+' — zone approximative, pas d’adresse exacte.<br>'
+   +'<span class="stars">★★★★★</span> '+g.rating+' · '+g.exchanges+' échanges · '+g.platforms.map(esc).join(", ")+'</p>';
+ if(!matched){
+   $("nearbyDetail").innerHTML=head
+     +'<div class="meet-box"><span style="font-size:21px">🔒</span><span><b>Point de rencontre verrouillé avant match.</b><br>'
+     +'<small style="color:var(--muted)">Jamais d’adresse exacte, de téléphone ni de lieu précis avant validation mutuelle. Après le match, vous choisirez ensemble un lieu public.</small></span></div>'
+     +'<button class="btn btn-primary" onclick="openSwipePreview(\''+esc(g.name)+'\')">👆 Voir l’aperçu du profil</button>'
+     +'<button class="btn btn-ghost" style="margin-top:10px" onclick="goSwipe()">♥ Aller au Swipe match</button>'
+     +'</div>';
+   return;
+ }
  var meet=chosenMeet[g.name]||g.meet;
  var options=(MEET_POINTS[g.city]||MEET_POINTS.Lille).slice();
  if(options.indexOf(meet)===-1)options.unshift(meet);
- $("nearbyDetail").innerHTML='<div class="nearby-card">'
-   +'<h5>'+esc(g.name)+' · ≈ '+kmLabel(g.distKm)+'</h5>'
-   +'<p>📍 '+esc(g.zone)+' — zone approximative, pas d’adresse exacte.<br>'
-   +'<span class="stars">★★★★★</span> '+g.rating+' · '+g.exchanges+' échanges · '+g.platforms.map(esc).join(", ")+'</p>'
-   +'<div class="meet-box"><span style="font-size:21px">🤝</span><span>Point de rencontre choisi :<br><b>'+esc(meet)+'</b><br>'
+ $("nearbyDetail").innerHTML=head
+   +'<div class="meet-box"><span style="font-size:21px">🤝</span><span>Match validé — point de rencontre choisi :<br><b>'+esc(meet)+'</b><br>'
    +'<small style="color:var(--muted)">Lieu public, à confirmer ensemble dans Messages. Ne donne jamais ton adresse personnelle.</small></span></div>'
    +'<div class="field"><label for="meetSelect">Changer le point de rencontre</label>'
    +'<select id="meetSelect" onchange="chooseMeet(\''+esc(g.name)+'\',this)">'
@@ -3169,12 +3214,17 @@ function renderNearbyDetail(){
    +'<button class="btn btn-ghost" style="margin-top:10px" onclick="openGamer(\''+esc(g.name)+'\')">👤 Voir le profil complet</button>'
    +'</div>';
 }
+function goSwipe(){
+ var segBtn=document.querySelectorAll("#gamerViewSeg button")[1];
+ setGamerView(segBtn,"swipe");
+}
 function chooseMeet(name,select){
  chosenMeet[name]=select.value;
  renderNearbyDetail();
  toast("🤝 Point de rencontre choisi : "+select.value);
 }
 function writeWithMeet(name){
+ if(typeof swipeMatched==="undefined"||!swipeMatched.has(name)){toast("🔒 Matchez d’abord : aucun lieu précis avant validation mutuelle.");return}
  var g=gamerByName(name);
  var meet=chosenMeet[name]||(g?g.meet:"un lieu public");
  openChat(name,"Salut "+name+" ! "+(g&&g.city===userCity()?"On est dans la même zone (environ "+kmLabel(g.distKm)+"). ":"Je te propose de se retrouver dans ta ville. ")+"Point de rencontre : "+meet+". Ça te convient ? 🤝");
@@ -3204,45 +3254,97 @@ function renderSwipe(){
  }
  var g=deck[0];
  area.innerHTML=
-  '<div class="swipe-deck"><article class="swipe-card" id="swipeCard" aria-label="Profil de '+esc(g.name)+', glisse à droite pour matcher, à gauche pour passer">'
+  '<div class="swipe-deck"><article class="swipe-card" id="swipeCard" tabindex="0" role="button" aria-label="Profil de '+esc(g.name)+'. Touche la carte pour voir son aperçu, glisse à droite pour matcher, à gauche pour passer">'
   +'<div class="swipe-art" style="background:linear-gradient(145deg,'+g.c1+','+g.c2+')">'
   +'<span class="swipe-stamp yes" id="stampYes">MATCH ♥</span><span class="swipe-stamp no" id="stampNo">PASSER ✕</span>'
-  +'<span class="avatar" style="background:linear-gradient(140deg,'+g.c1+','+g.c2+')">'+g.glyph+'</span></div>'
+  +'<span class="avatar" style="background:linear-gradient(140deg,'+g.c1+','+g.c2+')">'+g.glyph+'</span>'
+  +'<span class="swipe-tap">👆 Voir le profil</span></div>'
   +'<div class="swipe-body"><h4>'+esc(g.name)+', '+g.age+' ans</h4>'
   +'<p>📍 '+esc(g.zone)+' · '+distLabel(g)+'<br><span class="stars">★★★★★</span> '+g.rating+' · '+g.exchanges+' échanges</p>'
   +'<span class="platforms">'+g.platforms.map(function(p){return "<span>"+esc(p)+"</span>"}).join("")+'</span>'
-  +'<div class="locked-row">🔒 <span><b style="color:#fff">Détails limités avant match :</b> ses jeux précis, son point de rencontre et les messages se débloquent après validation mutuelle.</span></div>'
+  +'<div class="locked-row">🔒 <span><b style="color:#fff">Avant match :</b> aperçu seulement — jamais d’adresse exacte, de téléphone ni de lieu précis.</span></div>'
   +'</div></article></div>'
   +'<div class="swipe-actions">'
   +'<button class="swipe-btn pass" aria-label="Passer '+esc(g.name)+'" onclick="swipeDecision(false)">✕</button>'
   +'<button class="swipe-btn match" aria-label="Matcher avec '+esc(g.name)+'" onclick="swipeDecision(true)">♥</button>'
-  +'</div><p class="swipe-hint">Glisse la carte, ou touche ✕ / ♥ · encore '+deck.length+' gamer(s) à découvrir</p>';
+  +'</div><p class="swipe-hint">Touche la carte pour son profil · glisse-la, ou touche ✕ / ♥<br>Encore '+deck.length+' gamer(s) à découvrir</p>';
  attachSwipeDrag(g);
 }
 function attachSwipeDrag(g){
  var card=$("swipeCard");if(!card)return;
- var startX=0,dx=0,dragging=false;
+ var startX=0,startY=0,dx=0,dy=0,dragging=false;
  card.addEventListener("pointerdown",function(e){
-   dragging=true;startX=e.clientX;dx=0;
+   dragging=true;startX=e.clientX;startY=e.clientY;dx=0;dy=0;
    try{card.setPointerCapture(e.pointerId)}catch(err){}
  });
  card.addEventListener("pointermove",function(e){
    if(!dragging)return;
-   dx=e.clientX-startX;
+   dx=e.clientX-startX;dy=e.clientY-startY;
    card.style.transform="translateX("+dx+"px) rotate("+(dx/18)+"deg)";
    $("stampYes").style.opacity=dx>25?Math.min(1,dx/90):0;
    $("stampNo").style.opacity=dx<-25?Math.min(1,-dx/90):0;
  });
  function end(){
    if(!dragging)return;dragging=false;
-   if(dx>95){flyOut(card,1,function(){swipeDecision(true)});return}
-   if(dx<-95){flyOut(card,-1,function(){swipeDecision(false)});return}
+   if(dx>95){flyOut(card,1,function(){swipeDecision(true,g.name)});return}
+   if(dx<-95){flyOut(card,-1,function(){swipeDecision(false,g.name)});return}
    card.style.transition="transform .2s ease";card.style.transform="";
    $("stampYes").style.opacity=0;$("stampNo").style.opacity=0;
    setTimeout(function(){card.style.transition=""},220);
+   /* Toucher simple (sans glisser) : aperçu du profil, la carte reste en place. */
+   if(Math.abs(dx)<10&&Math.abs(dy)<10)openSwipePreview(g.name);
  }
  card.addEventListener("pointerup",end);
- card.addEventListener("pointercancel",end);
+ card.addEventListener("pointercancel",function(){dragging=false;card.style.transform="";$("stampYes").style.opacity=0;$("stampNo").style.opacity=0});
+ card.addEventListener("keydown",function(e){
+   if(e.key==="Enter"||e.key===" "){e.preventDefault();openSwipePreview(g.name)}
+   else if(e.key==="ArrowRight"){e.preventDefault();swipeDecision(true,g.name)}
+   else if(e.key==="ArrowLeft"){e.preventDefault();swipeDecision(false,g.name)}
+ });
+}
+/* Aperçu profil avant match : bio, consoles, jeux préférés, goûts, recherche,
+   réputation et zone approximative uniquement. Aucune adresse exacte, aucun
+   téléphone, aucun lieu précis (le point de rencontre n’est jamais affiché ici). */
+var swipePreviewName=null;
+function openSwipePreview(name){
+ var g=gamerByName(name);if(!g)return;
+ swipePreviewName=name;
+ var favs=(g.favGames||[]).map(function(id){return gameById(id)}).filter(Boolean);
+ $("swipePreviewBody").innerHTML=
+  '<div class="preview-hero"><div class="avatar" style="background:linear-gradient(140deg,'+g.c1+','+g.c2+')">'+g.glyph+'</div>'
+  +'<h4>'+esc(g.name)+', '+g.age+' ans</h4>'
+  +'<p>📍 '+esc(g.zone)+' · '+distLabel(g)+'<br><span class="stars">★★★★★</span> <b style="color:#fff">'+g.rating+'</b> · '+g.exchanges+' échanges'
+  +(g.verified?'<br><span class="verified">✓ Membre vérifié</span>':'')+'</p></div>'
+  +'<div class="preview-sec"><h5>💬 Bio</h5><p>'+esc(g.bio)+'</p></div>'
+  +'<div class="preview-sec"><h5>🎮 Consoles</h5><div class="preview-tags">'
+  +g.platforms.map(function(p){return "<span>"+esc(p)+"</span>"}).join("")+'</div></div>'
+  +'<div class="preview-sec"><h5>♥ Jeux préférés</h5><div class="preview-games">'
+  +(favs.length?favs.map(function(x){return '<div class="preview-game"><i>'+glyphHtml(x)+'</i><span><b>'+esc(x.title)+'</b><small>'+esc(x.platform)+' · '+esc(x.cat)+'</small></span></div>'}).join(""):'<p>Pas encore de jeu préféré affiché.</p>')
+  +'</div></div>'
+  +'<div class="preview-sec"><h5>✨ Ses goûts</h5><div class="preview-tags tastes">'
+  +((g.tastes&&g.tastes.length)?g.tastes.map(function(t){return "<span>"+esc(t)+"</span>"}).join(""):'<span>À découvrir</span>')+'</div></div>'
+  +'<div class="preview-sec"><h5>🔎 Ce que '+esc(g.name)+' cherche</h5><p>'+esc(g.looking||"Des jeux à échanger ou louer près de sa zone.")+'</p></div>'
+  +'<div class="preview-sec"><h5>⭐ Réputation</h5><div class="stats" style="margin:0">'
+  +'<div class="stat"><b>'+g.rating+' / 5</b><span>note moyenne</span></div>'
+  +'<div class="stat"><b>'+g.exchanges+'</b><span>échanges réussis</span></div>'
+  +'<div class="stat"><b>'+(g.verified?"✓":"—")+'</b><span>'+(g.verified?"membre vérifié":"profil de démo")+'</span></div></div></div>'
+  +'<div class="preview-sec"><h5>🗺️ Zone approximative</h5><p>📍 '+esc(g.zone)+' · '+distLabel(g)+'<br>Zone large seulement, distance arrondie — positions volontairement floues.</p></div>'
+  +'<div class="preview-privacy"><span style="font-size:21px">🔒</span><span><b>Avant le match, rien de précis :</b> pas d’adresse exacte, pas de téléphone, pas de lieu précis. Après validation mutuelle, vous choisirez ensemble un point de rencontre dans un lieu public.</span></div>';
+ $("swipePreviewPass").setAttribute("aria-label","Passer "+g.name+" et revenir au swipe");
+ $("swipePreviewMatch").setAttribute("aria-label","Matcher avec "+g.name);
+ openSheet("swipePreviewSheet");
+}
+function closeSwipePreview(){
+ /* Retour au swipe sans re-rendre le deck : même carte, passer/matcher inchangés. */
+ closeSheet("swipePreviewSheet");
+ swipePreviewName=null;
+ var card=$("swipeCard");if(card)card.focus({preventScroll:true});
+}
+function swipePreviewDecision(match){
+ var name=swipePreviewName;
+ closeSheet("swipePreviewSheet");
+ swipePreviewName=null;
+ if(name)swipeDecision(match,name);
 }
 function flyOut(card,dir,done){
  card.style.transition="transform .25s ease,opacity .25s ease";
@@ -3250,9 +3352,10 @@ function flyOut(card,dir,done){
  card.style.opacity="0";
  setTimeout(done,240);
 }
-function swipeDecision(match){
+function swipeDecision(match,name){
  var deck=swipeDeck();if(!deck.length)return;
- var g=deck[0];
+ var g=name?gamerByName(name):deck[0];
+ if(!g||swipePassed.has(g.name)||swipeMatched.has(g.name)||swipePending.has(g.name))return;
  if(!match){
    swipePassed.add(g.name);
    renderSwipe();
@@ -3331,11 +3434,10 @@ function renderProfileMap(){
      +'<span class="avatar" style="width:40px;height:40px;font-size:17px;background:linear-gradient(140deg,'+g.c1+','+g.c2+')">'+g.glyph+'</span>'
      +'<small>'+esc(g.name)+' · ~'+kmLabel(g.distKm)+'</small></button>';
  }).join("");
- var meet=(MEET_POINTS[city]||MEET_POINTS.Lille)[0];
- el.innerHTML='<div class="radar small" role="img" aria-label="Petite carte violet et cyan de ta zone approximative à '+esc(city)+', gamers à proximité en kilomètres, point de rencontre '+esc(meet)+'">'
+ el.innerHTML='<div class="radar small" role="img" aria-label="Petite carte violet et cyan de ta zone approximative à '+esc(city)+', gamers à proximité en kilomètres, aucun lieu précis avant match">'
    +'<div class="radar-center"><span class="me">📍</span><small>Toi · '+esc(city)+'<br>(zone approx.)</small></div>'
    +bubbles
-   +'<span class="radar-bubble" style="left:50%;top:16%"><span style="font-size:22px">🤝</span><small>'+esc(meet)+'</small></span>'
+   +'<span class="radar-bubble" style="left:50%;top:16%"><span style="font-size:22px">🤝</span><small>Point de rencontre après match</small></span>'
    +'</div>'
    +(near.length?'<p style="margin:10px 0 0">'+near.length+' gamer(s) dans ta zone de '+esc(city)+' · distances arrondies, positions floues.</p>'
      :'<p style="margin:10px 0 0">Aucun gamer de démo dans ta zone de '+esc(city)+' pour le moment.</p>');
