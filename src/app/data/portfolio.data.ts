@@ -124,7 +124,7 @@ export const PROJECTS: Project[] = [
     visual: {
       href: 'https://www.figma.com/design/FDrgdikoE2zmB4xv2bNoTD/Pixolien-V2---iPhone-14?node-id=5236-1710&p=f', external: true,
       thumbClass: 'thumb',
-      images: [{ src: 'assets/images/gamematch-maquettes.svg', alt: 'Maquettes Pixolien sombre violet et cyan : Accueil, Recherche, Profil, Messages' }],
+      images: [{ src: 'assets/images/pixolien-logo.svg', alt: 'Logo Pixolien : manette pixel moitié violet moitié cyan, ligne en travers et coeur blanc' }, { src: 'assets/images/gamematch-maquettes.svg', alt: 'Maquettes Pixolien sombre violet et cyan : Accueil, Recherche, Profil, Messages' }],
     },
     actions: [
       { label: 'Démo Pixolien ↗', href: 'assets/pixolien/', className: 'btn primary', external: true },

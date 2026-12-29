@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Pixolien">
+<rect width="512" height="512" fill="#0a1030"/>
+<g transform="translate(36 118) scale(3.055)">
+  <path d="M92 14H36l-8 6-8 10-2 14 4 16 8 12 12 4 12-6 6-8" fill="none" stroke="#7c3aed" stroke-width="5" stroke-linejoin="miter"/>
+  <path d="M92 14h16l10 8 6 12v16l-6 16-12 10-12-6-8-8H54" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linejoin="miter"/>
+  <path d="M90 16L56 60" stroke="#7c3aed" stroke-width="3.4"/>
+  <path d="M94 16L60 60" stroke="#22d3ee" stroke-width="3.4"/>
+  <path d="M34 30h10v8h8v10h-8v8H34v-8h-8V38h8Z" fill="#22d3ee" stroke="#7c3aed" stroke-width="3" stroke-linejoin="miter"/>
+  <circle cx="97" cy="38" r="6.5" fill="#22d3ee"/>
+  <circle cx="110" cy="47" r="6.5" fill="#22d3ee"/>
+  <circle cx="121" cy="36" r="6.5" fill="#22d3ee"/>
+  <path d="M62 32h6v-3h5v3h4v-3h5v3h6v8l-5 5-4 3-3 4-3-4-4-3-5-5Z" fill="#ffffff"/>
+</g>
+</svg>
