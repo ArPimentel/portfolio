@@ -1,8 +1,9 @@
-<header class="nav">
+<header class="nav" *ngIf="language.lang$ | async as lang">
   <a class="brand" href="#top">{{ brand }}</a>
   <nav><a *ngFor="let link of links" [href]="link.href">{{ link.label }}</a></nav>
+  <div class="lang-switch" role="group" [attr.aria-label]="texts[lang].langLabel">
+    <button type="button" [class.active]="lang === 'fr'" [attr.aria-pressed]="lang === 'fr'" (click)="setLang('fr')">FR</button>
+    <span aria-hidden="true">|</span>
+    <button type="button" [class.active]="lang === 'es'" [attr.aria-pressed]="lang === 'es'" (click)="setLang('es')">ES</button>
+  </div>
 </header>
-
-
-
-

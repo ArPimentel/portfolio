@@ -1,5 +1,7 @@
 import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
 import { CONTACT_LINKS, LinkAction } from '../data/portfolio.data';
+import { TEXTS } from '../data/texts';
+import { LanguageService } from '../language/language.service';
 
 declare const hcaptcha: any;
 
@@ -13,6 +15,9 @@ type FormStatus = 'idle' | 'success' | 'error';
 })
 export class ContactComponent implements AfterViewInit {
   readonly links: LinkAction[] = CONTACT_LINKS;
+  readonly texts = TEXTS;
+
+  constructor(public language: LanguageService) {}
   sending = false;
   formStatus: FormStatus = 'idle';
   formMessage = '';
@@ -34,7 +39,7 @@ export class ContactComponent implements AfterViewInit {
     }
     const script = document.createElement('script');
     script.src =
-      'https://js.hcaptcha.com/1/api.js?onload=onPortfolioRecaptchaLoad&render=explicit&hl=fr';
+      `https://js.hcaptcha.com/1/api.js?onload=onPortfolioRecaptchaLoad&render=explicit&hl=${this.language.current}`;
     script.async = true;
     script.defer = true;
     document.head.appendChild(script);
@@ -78,7 +83,7 @@ export class ContactComponent implements AfterViewInit {
         : '');
     if (!token) {
       this.formStatus = 'error';
-      this.formMessage = 'Coche « Je ne suis pas un robot » avant d’envoyer ton message.';
+      this.formMessage = this.texts[this.language.current].captchaRequired;
       return;
     }
     const form = event.target as HTMLFormElement;
@@ -103,13 +108,12 @@ export class ContactComponent implements AfterViewInit {
       const result = await response.json().catch(() => null);
       if (!response.ok || !result?.success) throw new Error('send failed');
       this.formStatus = 'success';
-      this.formMessage = 'Message envoyé, merci ! Arturo le recevra directement par e-mail.';
+      this.formMessage = this.texts[this.language.current].sendSuccess;
       form.reset();
       this.resetRecaptcha();
     } catch {
       this.formStatus = 'error';
-      this.formMessage =
-        'L’envoi a échoué. Réessaie, ou écris directement à pimentel.arturo@gmail.com.';
+      this.formMessage = this.texts[this.language.current].sendError;
       this.resetRecaptcha();
     } finally {
       this.sending = false;

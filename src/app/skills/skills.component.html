@@ -1,12 +1,6 @@
-<section id="competences" class="reveal">
-  <h2>Compétences</h2>
+<section id="competences" class="reveal" *ngIf="language.lang$ | async as lang">
+  <h2>{{ texts[lang].skillsTitle }}</h2>
   <div class="badges">
     <span *ngFor="let skill of skills">{{ skill }}</span>
   </div>
 </section>
-
-
-
-
-
-

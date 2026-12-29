@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
-import { Showcase, SHOWCASES } from '../data/portfolio.data';
+import { Showcase, SHOWCASES, SHOWCASES_ES } from '../data/portfolio.data';
+import { TEXTS } from '../data/texts';
+import { LanguageService } from '../language/language.service';
 
 @Component({
   selector: 'app-showcase',
@@ -8,6 +10,11 @@ import { Showcase, SHOWCASES } from '../data/portfolio.data';
   styles: [':host { display: contents; }'],
 })
 export class ShowcaseComponent {
-  readonly showcases: Showcase[] = SHOWCASES;
-  
+  readonly texts = TEXTS;
+
+  constructor(public language: LanguageService) {}
+
+  get showcases(): Showcase[] {
+    return this.language.current === 'es' ? SHOWCASES_ES : SHOWCASES;
+  }
 }

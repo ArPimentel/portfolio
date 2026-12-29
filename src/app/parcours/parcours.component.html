@@ -1,12 +1,6 @@
-<section id="parcours">
-  <h2>Parcours</h2>
+<section id="parcours" *ngIf="language.lang$ | async as lang">
+  <h2>{{ texts[lang].parcoursTitle }}</h2>
   <ul class="timeline">
     <li *ngFor="let item of timeline"><strong>{{ item.title }}</strong> — {{ item.detail }}</li>
   </ul>
 </section>
-
-
-
-
-
-

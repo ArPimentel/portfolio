@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
-import { TimelineItem, TIMELINE } from '../data/portfolio.data';
+import { TimelineItem, TIMELINE, TIMELINE_ES } from '../data/portfolio.data';
+import { TEXTS } from '../data/texts';
+import { LanguageService } from '../language/language.service';
 
 @Component({
   selector: 'app-parcours',
@@ -8,5 +10,11 @@ import { TimelineItem, TIMELINE } from '../data/portfolio.data';
   styles: [':host { display: contents; }'],
 })
 export class ParcoursComponent {
-  readonly timeline: TimelineItem[] = TIMELINE;
+  readonly texts = TEXTS;
+
+  constructor(public language: LanguageService) {}
+
+  get timeline(): TimelineItem[] {
+    return this.language.current === 'es' ? TIMELINE_ES : TIMELINE;
+  }
 }

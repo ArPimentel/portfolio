@@ -1,5 +1,5 @@
-<section id="apercu">
-  <h2>Aperçu &amp; maquettes</h2>
+<section id="apercu" *ngIf="language.lang$ | async as lang">
+  <h2>{{ texts[lang].showcaseTitle }}</h2>
   <div class="apercu-grid">
     <article *ngFor="let item of showcases" [class]="item.cardClass">
       <figure [class]="item.thumbClass">

@@ -136,7 +136,7 @@ export const PROJECTS: Project[] = [
     cardClass: 'card project-card',
     tag: 'Angular · GitHub Pages',
     benefit: 'Ce site : rapide, responsive, déployé en continu.',
-    description: 'Une vitrine bilingue FR/ES pensée pour convaincre en moins d’une minute.',
+    description: 'Portfolio bilingue français / espagnol : projets, compétences, parcours et contact.',
     chips: ['Responsive', 'CI/CD', 'FR/ES'],
     visual: {
       thumbClass: 'thumb visual visual-portfolio',
@@ -326,4 +326,142 @@ export const CONTACT_LINKS: LinkAction[] = [
   },
   { label: 'GitHub ArPimentel', href: 'https://github.com/ArPimentel', className: 'btn', external: true },
   { label: 'pimentel.arturo@gmail.com', href: 'mailto:pimentel.arturo@gmail.com', className: 'btn' },
+];
+
+// --- Version espagnole : mêmes liens et visuels, textes traduits ---
+
+export const NAV_LINKS_ES: LinkAction[] = [
+  { label: 'Proyectos', href: '#projets' },
+  { label: 'Competencias', href: '#competences' },
+  { label: 'Trayectoria', href: '#parcours' },
+  { label: 'Contacto', href: '#contact' },
+];
+
+export const HERO_LINKS_ES: LinkAction[] = [
+  { label: 'Ver mis proyectos', href: '#projets', className: 'btn primary' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/arturo-pimentel/', className: 'btn', external: true },
+  { label: 'GitHub', href: 'https://github.com/ArPimentel', className: 'btn', external: true },
+];
+
+export const SKILLS_ES: string[] = [
+  'Soporte N1',
+  'Windows · Microsoft 365',
+  'Diagnóstico',
+  'Java · Spring Boot',
+  'Angular · TypeScript',
+  'PostgreSQL',
+  'SwiftUI',
+  'Git · GitHub',
+  'Francés · Español',
+];
+
+// Textes espagnols des projets, dans le même ordre que PROJECTS.
+const PROJECT_TEXTS_ES = [
+  {
+    techLine: 'Angular/TypeScript · Sitio desplegado en Firebase · API Render en línea · Spring Boot/PostgreSQL (código backend separado) · FR/EN/ES',
+    tag: '● En línea · Angular',
+    benefit: 'Encuentra una receta y ponte a cocinar sin fricción.',
+    description: 'Búsqueda, filtros y favoritos en una interfaz rápida, desplegada en Firebase.',
+    chips: ['Búsqueda', 'Favoritos', 'Responsive'],
+    alt: "Chefs en la cocina, imagen premium de Chefs' Compass",
+    actions: ['Ver el sitio desplegado ↗', 'Código frontend', 'Código backend (API Render en línea)'],
+  },
+  {
+    tag: 'iOS · SwiftUI',
+    benefit: 'Encontrar jugadores cerca de ti, vender, alquilar e intercambiar juegos.',
+    description: 'Aplicación iPhone oscura violeta/cian: biblioteca de juegos, swipe de jugadores, mensajes, perfil y pago simulado.',
+    chips: ['SwiftUI', 'Swipe', 'Mensajes'],
+    alt: 'Maquetas de GameMatch en violeta oscuro y cian: Inicio, Búsqueda, Perfil, Mensajes',
+    actions: ['Abrir las maquetas de Figma ↗', 'Código iOS ↗'],
+  },
+  {
+    tag: 'Angular · GitHub Pages',
+    benefit: 'Este sitio: rápido, responsive, desplegado de forma continua.',
+    description: 'Portafolio bilingüe francés / español: proyectos, competencias, trayectoria y contacto.',
+    chips: ['Responsive', 'CI/CD', 'FR/ES'],
+    actions: ['Código'],
+  },
+  {
+    tag: 'Java',
+    benefit: 'Horarios de equipo claros de un vistazo.',
+    description: 'Organización de horarios y equipos, sin conflictos ni hojas de cálculo ilegibles.',
+    chips: ['Horarios', 'Equipos', 'Java'],
+    mockTexts: ['Semana 42', '9h–12h', '13h–17h', 'Validado ✓'],
+    actions: ['Código'],
+  },
+  {
+    title: 'Otros repositorios',
+    tag: 'Código abierto',
+    benefit: 'Experimentar, aprender, publicar.',
+    description: 'Utilidades y prototipos que muestran el progreso, commit a commit.',
+    chips: ['Prototipos', 'Utilidades', 'GitHub'],
+    mockTexts: ['const idea = probar();', 'if (util) publicar();', '// aprender construyendo'],
+    actions: ['Ver los repositorios ↗'],
+  },
+  {
+    title: 'Domótica',
+    tag: 'IoT · Personal',
+    benefit: 'Una casa que responde al dedo y a la vista.',
+    description: 'Automatización del día a día: confort, ahorro de energía y control a distancia.',
+    chips: ['Automatización', 'Sensores', 'Energía'],
+    mockTexts: ['Luces', 'Calefacción', 'Seguridad'],
+    actions: ['Hablar de ello'],
+  },
+];
+
+function translateMock(element: MockElement, texts: string[]): MockElement {
+  const copy: MockElement = { ...element };
+  if (copy.text && copy.text !== '⌂' && texts.length > 0) copy.text = texts.shift();
+  if (copy.children) copy.children = copy.children.map((child) => translateMock(child, texts));
+  return copy;
+}
+
+export const PROJECTS_ES: Project[] = PROJECTS.map((project, index) => {
+  const text = PROJECT_TEXTS_ES[index];
+  return {
+    ...project,
+    title: text.title ?? project.title,
+    techLine: text.techLine ?? project.techLine,
+    tag: text.tag,
+    benefit: text.benefit,
+    description: text.description,
+    chips: text.chips,
+    visual: {
+      ...project.visual,
+      images: project.visual.images?.map((image) => ({ ...image, alt: text.alt ?? image.alt })),
+      mock: project.visual.mock
+        ? translateMock(project.visual.mock, [...(text.mockTexts ?? [])])
+        : undefined,
+    },
+    actions: project.actions.map((action, i) => ({ ...action, label: text.actions[i] ?? action.label })),
+  };
+});
+
+export const SHOWCASES_ES: Showcase[] = SHOWCASES.map((item) => ({
+  ...item,
+  ariaLabel: "Abrir el sitio Chefs' Compass",
+  images: item.images.map((image) => ({
+    ...image,
+    alt: "Vista previa de Chefs' Compass: interfaz premium actual",
+  })),
+  caption: "Chefs' Compass en línea · Abrir el sitio →",
+  tag: "Chefs' Compass · Angular",
+  title: 'Sitio + maquetas de Figma',
+  description:
+    'Versión de ordenador con grandes banners y elección de gustos, versión móvil, comunidad. Maquetas de escritorio y móvil en Figma.',
+  links: item.links.map((link, i) => ({
+    ...link,
+    label: ['Ver el sitio →', 'Código frontend', 'Código backend (API Render en línea)', 'Maquetas de Figma'][i] ?? link.label,
+  })),
+}));
+
+export const TIMELINE_ES: TimelineItem[] = [
+  { title: 'Wild Code School', detail: 'Java, 2023' },
+  { title: 'Simplon Apple Foundation', detail: '2023' },
+  { title: 'DUT de Informática', detail: '1.er año, Lille, 2018-2019' },
+  { title: 'Diseño gráfico', detail: 'IUTIRLA, Venezuela, 2012' },
+  {
+    title: 'Atención al cliente',
+    detail: 'años de terreno, diagnóstico y servicio, una ventaja directa para el soporte N1',
+  },
 ];

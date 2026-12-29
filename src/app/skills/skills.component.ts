@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
-import { SKILLS } from '../data/portfolio.data';
+import { SKILLS, SKILLS_ES } from '../data/portfolio.data';
+import { TEXTS } from '../data/texts';
+import { LanguageService } from '../language/language.service';
 
 @Component({
   selector: 'app-skills',
@@ -8,5 +10,11 @@ import { SKILLS } from '../data/portfolio.data';
   styles: [':host { display: contents; }'],
 })
 export class SkillsComponent {
-  readonly skills: string[] = SKILLS;
+  readonly texts = TEXTS;
+
+  constructor(public language: LanguageService) {}
+
+  get skills(): string[] {
+    return this.language.current === 'es' ? SKILLS_ES : SKILLS;
+  }
 }

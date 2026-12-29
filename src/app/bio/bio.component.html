@@ -1,11 +1,11 @@
-<section class="hero reveal">
+<section class="hero reveal" *ngIf="language.lang$ | async as lang">
   <div>
-    <p class="eyebrow">Arturo Pimentel · Lille · Bilingue français / espagnol</p>
-    <h1>Support informatique N1, diagnostic &amp; relation client</h1>
-    <p class="lead">Commercial pendant 13 ans, formé en Java, Angular et SwiftUI. Je connais les deux côtés du ticket : l’utilisateur qui appelle, et le technicien qui résout.</p>
+    <p class="eyebrow">{{ texts[lang].heroEyebrow }}</p>
+    <h1>{{ texts[lang].heroTitle }}</h1>
+    <p class="lead">{{ texts[lang].heroLead }}</p>
     <div class="cta">
       <a *ngFor="let link of links" [class]="link.className" [href]="link.href" [attr.target]="link.external ? '_blank' : null" [attr.rel]="link.external ? 'noopener' : null">{{ link.label }}</a>
     </div>
   </div>
-  <img class="photo" src="assets/images/arturo.jpg" alt="Portrait d’Arturo Pimentel" width="640" height="800" fetchpriority="high" />
+  <img class="photo" src="assets/images/arturo.jpg" [alt]="texts[lang].heroPhotoAlt" width="640" height="800" fetchpriority="high" />
 </section>
