@@ -129,7 +129,7 @@ export const PROJECTS: Project[] = [
     actions: [
       { label: 'Démo Pixolien ↗', href: 'assets/pixolien/', className: 'btn primary', external: true },
       { label: 'Ouvrir les maquettes Figma ↗', href: 'https://www.figma.com/design/FDrgdikoE2zmB4xv2bNoTD/GameMatch-V2---iPhone-14?node-id=5236-1710&p=f', className: 'btn primary', external: true },
-      { label: 'Code iOS ↗', href: 'https://github.com/ArPimentel/GameMatch-iOS', className: 'btn ghost', external: true },
+      { label: 'Code iOS ↗', href: 'https://github.com/ArPimentel/Pixolien-iOS', className: 'btn ghost', external: true },
     ],
   },
   {
