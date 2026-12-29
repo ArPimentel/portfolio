@@ -100,14 +100,14 @@ export const PROJECTS: Project[] = [
     title: "Chefs' Compass", techLine: 'Angular/TypeScript · Site déployé sur Firebase · API Render en ligne · Spring Boot/PostgreSQL (code backend séparé) · FR/EN/ES',
     cardClass: 'card project-card featured',
     tag: '● En ligne · Angular',
-    benefit: 'Trouvez une recette et passez en cuisine sans friction.',
-    description: 'Recherche, filtres et favoris dans une interface rapide, déployée sur Firebase.',
+    benefit: 'Trouve une recette selon tes envies, puis passe en cuisine.',
+    description: 'Je cherche par ingrédient, je filtre, je garde mes favoris : le site est en ligne sur Firebase.',
     chips: ['Recherche', 'Favoris', 'Responsive'],
     visual: {
       href: 'https://chef-compass.fr/',
       external: true,
       thumbClass: 'thumb',
-      images: [{ src: 'assets/images/chefcompass-premium.webp', alt: "Chefs en cuisine, visuel premium Chefs' Compass" }],
+      images: [{ src: 'assets/images/chefcompass-premium.webp', alt: "Aperçu de Chefs' Compass" }],
     },
     actions: [
       { label: 'Voir le site déployé ↗', href: 'https://chef-compass.fr/', className: 'btn primary', external: true },
@@ -137,7 +137,7 @@ export const PROJECTS: Project[] = [
     cardClass: 'card project-card',
     tag: 'Angular · GitHub Pages',
     benefit: 'Ce site : rapide, responsive, déployé en continu.',
-    description: 'Portfolio bilingue français / espagnol : projets, compétences, parcours et contact.',
+    description: 'Mon portfolio en français et en espagnol : mes projets, mes compétences, mon parcours et le contact.',
     chips: ['Responsive', 'CI/CD', 'FR/ES'],
     visual: {
       thumbClass: 'thumb visual visual-portfolio',
@@ -222,7 +222,7 @@ export const PROJECTS: Project[] = [
     cardClass: 'card project-card',
     tag: 'Open source',
     benefit: 'Expérimenter, apprendre, publier.',
-    description: 'Utilitaires et prototypes qui montrent la progression, commit après commit.',
+    description: 'Mes essais et prototypes, publiés au fil de mon apprentissage.',
     chips: ['Prototypes', 'Utilitaires', 'GitHub'],
     visual: {
       thumbClass: 'thumb visual visual-code',
@@ -247,7 +247,7 @@ export const PROJECTS: Project[] = [
     cardClass: 'card project-card',
     tag: 'IoT · Personnel',
     benefit: 'Une maison qui répond au doigt et à l’œil.',
-    description: 'Automatisation du quotidien : confort, économies d’énergie et contrôle à distance.',
+    description: 'Mon projet personnel pour automatiser la maison : confort, économies d’énergie et contrôle à distance.',
     chips: ['Automatisation', 'Capteurs', 'Énergie'],
     visual: {
       thumbClass: 'thumb visual visual-home',
@@ -277,21 +277,21 @@ export const SHOWCASES: Showcase[] = [
     cardClass: 'card',
     href: 'https://chef-compass.fr/',
     external: true,
-    ariaLabel: 'Ouvrir le site ChefCompass',
+    ariaLabel: "Ouvrir le site Chefs' Compass",
     thumbClass: 'thumb',
     images: [
       {
         src: 'assets/images/chefcompass-premium.webp',
-        alt: 'Aperçu ChefCompass : interface premium actuelle',
+        alt: "Aperçu du site Chefs' Compass",
         width: 960,
         height: 640,
       },
     ],
-    caption: 'ChefCompass en ligne · Ouvrir le site →',
-    tag: 'ChefCompass · Angular',
+    caption: "Chefs' Compass en ligne · Ouvrir le site →",
+    tag: "Chefs' Compass · Angular",
     title: 'Site + maquettes Figma',
     description:
-      'Version ordinateur avec grandes bannières et choix de goût, version mobile, communauté. Maquettes desktop et mobile dans Figma.',
+      'J’ai pensé la version ordinateur avec de grandes bannières, et la version mobile pour aller vite. Mes maquettes sont dans Figma.',
     links: [
       { label: 'Voir le site →', href: 'https://chef-compass.fr/', external: true },
       { label: 'Code frontend', href: 'https://github.com/ArPimentel/ChefCompass', external: true }, { label: 'Code backend (API Render en ligne)', href: 'https://github.com/ArPimentel/ChefCompass-backend', external: true },
@@ -305,8 +305,7 @@ export const SHOWCASES: Showcase[] = [
 
 ];
 
-export const PHONE_SCREENS: PhoneScreen[] = [
-];;
+export const PHONE_SCREENS: PhoneScreen[] = [];
 
 export const TIMELINE: TimelineItem[] = [
   { title: 'Wild Code School', detail: 'Java, 2023' },
@@ -315,7 +314,7 @@ export const TIMELINE: TimelineItem[] = [
   { title: 'Design graphique', detail: 'IUTIRLA, Venezuela, 2012' },
   {
     title: 'Relation client',
-    detail: 'années de terrain, diagnostic et service, atout direct pour le support N1',
+    detail: '13 ans de relation client : diagnostic, service et suivi, directement utiles en support N1',
   },
 ];
 
@@ -362,10 +361,10 @@ const PROJECT_TEXTS_ES = [
   {
     techLine: 'Angular/TypeScript · Sitio desplegado en Firebase · API Render en línea · Spring Boot/PostgreSQL (código backend separado) · FR/EN/ES',
     tag: '● En línea · Angular',
-    benefit: 'Encuentra una receta y ponte a cocinar sin fricción.',
-    description: 'Búsqueda, filtros y favoritos en una interfaz rápida, desplegada en Firebase.',
+    benefit: 'Encuentra una receta según tus antojos y ponte a cocinar.',
+    description: 'Busco por ingrediente, filtro y guardo mis favoritos: el sitio está en línea en Firebase.',
     chips: ['Búsqueda', 'Favoritos', 'Responsive'],
-    alt: "Chefs en la cocina, imagen premium de Chefs' Compass",
+    alt: "Vista previa de Chefs' Compass",
     actions: ['Ver el sitio desplegado ↗', 'Código frontend', 'Código backend (API Render en línea)'],
   },
   {
@@ -379,14 +378,14 @@ const PROJECT_TEXTS_ES = [
   {
     tag: 'Angular · GitHub Pages',
     benefit: 'Este sitio: rápido, responsive, desplegado de forma continua.',
-    description: 'Portafolio bilingüe francés / español: proyectos, competencias, trayectoria y contacto.',
+    description: 'Mi portafolio en francés y español: mis proyectos, mis competencias, mi trayectoria y el contacto.',
     chips: ['Responsive', 'CI/CD', 'FR/ES'],
     actions: ['Código'],
   },
   {
     tag: 'Java',
-    benefit: 'Horarios de equipo claros de un vistazo.',
-    description: 'Organización de horarios y equipos, sin conflictos ni hojas de cálculo ilegibles.',
+    benefit: 'Organiza tus tareas por lista para saber qué hacer después.',
+    description: 'Listas y tareas con fechas, front en Vue.js conectado a una API Spring Boot y PostgreSQL.',
     chips: ['Horarios', 'Equipos', 'Java'],
     mockTexts: ['Semana 42', '9h–12h', '13h–17h', 'Validado ✓'],
     actions: ['Código'],
@@ -395,7 +394,7 @@ const PROJECT_TEXTS_ES = [
     title: 'Otros repositorios',
     tag: 'Código abierto',
     benefit: 'Experimentar, aprender, publicar.',
-    description: 'Utilidades y prototipos que muestran el progreso, commit a commit.',
+    description: 'Mis pruebas y prototipos, publicados a medida que aprendo.',
     chips: ['Prototipos', 'Utilidades', 'GitHub'],
     mockTexts: ['const idea = probar();', 'if (util) publicar();', '// aprender construyendo'],
     actions: ['Ver los repositorios ↗'],
@@ -404,7 +403,7 @@ const PROJECT_TEXTS_ES = [
     title: 'Domótica',
     tag: 'IoT · Personal',
     benefit: 'Una casa que responde al dedo y a la vista.',
-    description: 'Automatización del día a día: confort, ahorro de energía y control a distancia.',
+    description: 'Mi proyecto personal para automatizar la casa: confort, ahorro de energía y control a distancia.',
     chips: ['Automatización', 'Sensores', 'Energía'],
     mockTexts: ['Luces', 'Calefacción', 'Seguridad'],
     actions: ['Hablar de ello'],
@@ -444,13 +443,13 @@ export const SHOWCASES_ES: Showcase[] = SHOWCASES.map((item) => ({
   ariaLabel: "Abrir el sitio Chefs' Compass",
   images: item.images.map((image) => ({
     ...image,
-    alt: "Vista previa de Chefs' Compass: interfaz premium actual",
+    alt: "Vista previa del sitio Chefs' Compass",
   })),
   caption: "Chefs' Compass en línea · Abrir el sitio →",
   tag: "Chefs' Compass · Angular",
   title: 'Sitio + maquetas de Figma',
   description:
-    'Versión de ordenador con grandes banners y elección de gustos, versión móvil, comunidad. Maquetas de escritorio y móvil en Figma.',
+    'Pensé la versión de ordenador con grandes banners y la versión móvil para ir rápido. Mis maquetas están en Figma.'
   links: item.links.map((link, i) => ({
     ...link,
     label: ['Ver el sitio →', 'Código frontend', 'Código backend (API Render en línea)', 'Maquetas de Figma'][i] ?? link.label,
@@ -464,6 +463,6 @@ export const TIMELINE_ES: TimelineItem[] = [
   { title: 'Diseño gráfico', detail: 'IUTIRLA, Venezuela, 2012' },
   {
     title: 'Atención al cliente',
-    detail: 'años de terreno, diagnóstico y servicio, una ventaja directa para el soporte N1',
+    detail: '13 años de atención al cliente: diagnóstico, servicio y seguimiento, directamente útiles en soporte N1',
   },
 ];

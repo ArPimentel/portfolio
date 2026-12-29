@@ -1,7 +1,23 @@
 # Portfolio — Arturo Pimentel
 
-Site personnel Angular 16 / TypeScript 5, responsive, bleu nuit/cuivre : support informatique N1 bilingue français-espagnol à Lille, compétences, projets (Chefs' Compass (site déployé sur Firebase https://chef-compass.fr/ ; API Render en ligne ; code frontend https://github.com/ArPimentel/ChefCompass ; code backend Spring Boot séparé https://github.com/ArPimentel/ChefCompass-backend), ScheduleMaster), parcours, contact LinkedIn/GitHub.
+Mon portfolio personnel, en français et en espagnol. Je présente mon parcours
+vers le support informatique N1 bilingue à Lille, mes compétences et mes
+projets, dont [Chefs' Compass](https://chef-compass.fr/) et ScheduleMaster.
+Tu peux aussi me contacter depuis le site, ou passer par LinkedIn et GitHub.
 
-## Lancer
-`npm install` puis `npm start` — http://localhost:4200/
-Build production GitHub Pages : `npx ng build --configuration production --base-href /portfolio/`
+Je l'ai construit avec Angular 16 et TypeScript 5, en responsive, dans des
+tons bleu nuit et cuivre.
+
+## Lancer le site en local
+
+```bash
+npm install
+npm start
+# http://localhost:4200/
+```
+
+Build de production pour GitHub Pages :
+
+```bash
+npx ng build --configuration production --base-href /portfolio/
+```

@@ -35,13 +35,13 @@ export const TEXTS: Record<Lang, Texts> = {
     heroEyebrow: 'Arturo Pimentel · Lille · Bilingue français / espagnol',
     heroTitle: 'Support informatique N1, diagnostic & relation client',
     heroLead:
-      "Commercial pendant 13 ans, formé en Java, Angular et SwiftUI. Je connais les deux côtés du ticket : l'utilisateur qui appelle, et le technicien qui résout.",
+      "J'ai travaillé 13 ans dans le commerce et la relation client, puis je me suis formé en Java, Angular et SwiftUI. Je connais les deux côtés du ticket : la personne qui appelle, et le technicien qui résout.",
     heroPhotoAlt: "Portrait d'Arturo Pimentel",
     skillsTitle: 'Compétences',
     projectsEyebrow: 'Projets',
     projectsTitle: "Des produits pensés pour l'utilisateur, pas des exercices.",
     projectsIntro:
-      'Chaque projet répond à un besoin concret : cuisiner, trouver des partenaires de jeu, organiser, automatiser.',
+      'Je pars toujours d’un besoin concret : cuisiner, trouver des partenaires de jeu, organiser mes journées, automatiser la maison.',
     showcaseTitle: 'Aperçu & maquettes',
     parcoursTitle: 'Parcours',
     contactTitle: 'Contact',
@@ -66,13 +66,13 @@ export const TEXTS: Record<Lang, Texts> = {
     heroEyebrow: 'Arturo Pimentel · Lille · Bilingüe francés / español',
     heroTitle: 'Soporte informático N1, diagnóstico y atención al cliente',
     heroLead:
-      'Comercial durante 13 años, formado en Java, Angular y SwiftUI. Conozco los dos lados del ticket: el usuario que llama y el técnico que resuelve.',
+      'Trabajé 13 años en comercio y atención al cliente, y después me formé en Java, Angular y SwiftUI. Conozco los dos lados del ticket: la persona que llama y el técnico que resuelve.',
     heroPhotoAlt: 'Retrato de Arturo Pimentel',
     skillsTitle: 'Competencias',
     projectsEyebrow: 'Proyectos',
     projectsTitle: 'Productos pensados para el usuario, no ejercicios.',
     projectsIntro:
-      'Cada proyecto responde a una necesidad concreta: cocinar, encontrar compañeros de juego, organizar, automatizar.',
+      'Siempre parto de una necesidad concreta: cocinar, encontrar compañeros de juego, organizar mis días, automatizar la casa.',
     showcaseTitle: 'Vista previa y maquetas',
     parcoursTitle: 'Trayectoria',
     contactTitle: 'Contacto',
