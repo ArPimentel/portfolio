@@ -118,13 +118,13 @@ export const PROJECTS: Project[] = [
     title: 'Pixolien', techLine: 'Swift/SwiftUI · iOS',
     cardClass: 'card project-card',
     tag: 'iOS · SwiftUI',
-    benefit: 'Pas une boutique : une communauté de gamers qui vendent, louent, achètent et échangent leurs jeux entre eux.',
-    description: 'Swipe les gamers près de chez toi, matchez, discutez, puis retrouvez-vous pour vendre, louer, acheter ou échanger. Bêta gratuite à Lille d’abord ; démo web, paiement simulé.',
+    benefit: 'Je crée Pixolien pour que les gamers vendent, louent, achètent et échangent leurs jeux entre eux. Pas une boutique.',
+    description: 'Tu swipes les gamers près de chez toi, vous matchez, vous discutez, puis vous vous retrouvez pour vendre, louer, acheter ou échanger. Je lance la bêta gratuite à Lille d’abord ; tu peux déjà essayer la démo web, sans paiement réel.',
     chips: ['SwiftUI', 'Swipe', 'Messages'],
     visual: {
       href: 'https://www.figma.com/design/FDrgdikoE2zmB4xv2bNoTD/Pixolien-V2---iPhone-14?node-id=5236-1710&p=f', external: true,
       thumbClass: 'thumb',
-      images: [{ src: 'assets/images/pixolien-logo.svg', alt: 'Logo Pixolien : manette pixel moitié violet moitié cyan, ligne en travers et coeur blanc' }, { src: 'assets/images/gamematch-maquettes.svg', alt: 'Maquettes Pixolien sombre violet et cyan : Accueil, Recherche, Profil, Messages' }],
+      images: [{ src: 'assets/images/pixolien-logo.svg', alt: 'Logo Pixolien : manette pixel moitié violet moitié cyan, ligne en travers et cœur blanc' }, { src: 'assets/images/gamematch-maquettes.svg', alt: 'Maquettes Pixolien sombre violet et cyan : Accueil, Recherche, Profil, Messages' }],
     },
     actions: [
       { label: 'Démo Pixolien ↗', href: 'assets/pixolien/', className: 'btn primary', external: true },
@@ -370,8 +370,8 @@ const PROJECT_TEXTS_ES = [
   },
   {
     tag: 'iOS · SwiftUI',
-    benefit: 'No es una tienda: una comunidad de gamers que venden, alquilan, compran e intercambian sus juegos entre ellos.',
-    description: 'Desliza gamers cerca de ti, haz match, conversa y queda para vender, alquilar, comprar o intercambiar. Beta gratuita primero en Lille; demo web, pago simulado.',
+    benefit: 'Estoy creando Pixolien para que los gamers vendan, alquilen, compren e intercambien sus juegos entre ellos. No es una tienda.',
+    description: 'Desliza gamers cerca de ti, haz match, conversa y queda para vender, alquilar, comprar o intercambiar. Lanzo primero la beta gratuita en Lille; ya puedes probar la demo web, sin pago real.',
     chips: ['SwiftUI', 'Swipe', 'Mensajes'],
     alt: 'Maquetas de Pixolien en violeta oscuro y cian: Inicio, Búsqueda, Perfil, Mensajes',
     actions: ['Demo Pixolien ↗', 'Abrir las maquetas de Figma ↗', 'Código iOS ↗'],
