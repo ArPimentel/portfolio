@@ -115,7 +115,7 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    title: 'GameMatch', techLine: 'Swift/SwiftUI · iOS',
+    title: 'Pixolien', techLine: 'Swift/SwiftUI · iOS',
     cardClass: 'card project-card',
     tag: 'iOS · SwiftUI',
     benefit: 'Trouver des gamers près de chez soi, vendre, louer et échanger des jeux.',
@@ -124,9 +124,10 @@ export const PROJECTS: Project[] = [
     visual: {
       href: 'https://www.figma.com/design/FDrgdikoE2zmB4xv2bNoTD/GameMatch-V2---iPhone-14?node-id=5236-1710&p=f', external: true,
       thumbClass: 'thumb',
-      images: [{ src: 'assets/images/gamematch-maquettes.svg', alt: 'Maquettes GameMatch sombre violet et cyan : Accueil, Recherche, Profil, Messages' }],
+      images: [{ src: 'assets/images/gamematch-maquettes.svg', alt: 'Maquettes Pixolien sombre violet et cyan : Accueil, Recherche, Profil, Messages' }],
     },
     actions: [
+      { label: 'Démo Pixolien ↗', href: 'assets/pixolien/', className: 'btn primary', external: true },
       { label: 'Ouvrir les maquettes Figma ↗', href: 'https://www.figma.com/design/FDrgdikoE2zmB4xv2bNoTD/GameMatch-V2---iPhone-14?node-id=5236-1710&p=f', className: 'btn primary', external: true },
       { label: 'Code iOS ↗', href: 'https://github.com/ArPimentel/GameMatch-iOS', className: 'btn ghost', external: true },
     ],
@@ -372,8 +373,8 @@ const PROJECT_TEXTS_ES = [
     benefit: 'Encontrar jugadores cerca de ti, vender, alquilar e intercambiar juegos.',
     description: 'Aplicación iPhone oscura violeta/cian: biblioteca de juegos, swipe de jugadores, mensajes, perfil y pago simulado.',
     chips: ['SwiftUI', 'Swipe', 'Mensajes'],
-    alt: 'Maquetas de GameMatch en violeta oscuro y cian: Inicio, Búsqueda, Perfil, Mensajes',
-    actions: ['Abrir las maquetas de Figma ↗', 'Código iOS ↗'],
+    alt: 'Maquetas de Pixolien en violeta oscuro y cian: Inicio, Búsqueda, Perfil, Mensajes',
+    actions: ['Demo Pixolien ↗', 'Abrir las maquetas de Figma ↗', 'Código iOS ↗'],
   },
   {
     tag: 'Angular · GitHub Pages',
