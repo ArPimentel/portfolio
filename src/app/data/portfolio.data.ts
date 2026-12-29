@@ -161,9 +161,9 @@ export const PROJECTS: Project[] = [
     title: 'ScheduleMaster', techLine: 'Spring Boot/Vue/SQL',
     cardClass: 'card project-card',
     tag: 'Java',
-    benefit: 'Des plannings d’équipe lisibles en un coup d’œil.',
-    description: 'Organisation des horaires et des équipes, sans conflits ni tableurs illisibles.',
-    chips: ['Plannings', 'Équipes', 'Java'],
+    benefit: 'Organiser ses tâches par liste pour savoir quoi faire ensuite.',
+    description: 'Listes et tâches avec dates, front Vue.js branché sur une API Spring Boot et PostgreSQL.',
+    chips: ['Listes', 'Tâches', 'Vue.js', 'Spring Boot'],
     visual: {
       thumbClass: 'thumb visual visual-schedule',
       ariaHidden: true,
@@ -212,6 +212,7 @@ export const PROJECTS: Project[] = [
       },
     },
     actions: [
+      { label: 'Démo', href: 'assets/schedule-master/', className: 'btn primary', external: true },
       { label: 'Code', href: 'https://github.com/ArPimentel/ScheduleMaster', className: 'btn ghost', external: true },
     ],
   },
