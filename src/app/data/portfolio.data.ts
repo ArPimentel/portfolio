@@ -122,13 +122,13 @@ export const PROJECTS: Project[] = [
     description: 'Swipe les gamers près de chez toi, matchez, discutez, puis retrouvez-vous pour vendre, louer, acheter ou échanger. Bêta gratuite à Lille d’abord ; démo web, paiement simulé.',
     chips: ['SwiftUI', 'Swipe', 'Messages'],
     visual: {
-      href: 'https://www.figma.com/design/FDrgdikoE2zmB4xv2bNoTD/GameMatch-V2---iPhone-14?node-id=5236-1710&p=f', external: true,
+      href: 'https://www.figma.com/design/FDrgdikoE2zmB4xv2bNoTD/Pixolien-V2---iPhone-14?node-id=5236-1710&p=f', external: true,
       thumbClass: 'thumb',
       images: [{ src: 'assets/images/gamematch-maquettes.svg', alt: 'Maquettes Pixolien sombre violet et cyan : Accueil, Recherche, Profil, Messages' }],
     },
     actions: [
       { label: 'Démo Pixolien ↗', href: 'assets/pixolien/', className: 'btn primary', external: true },
-      { label: 'Ouvrir les maquettes Figma ↗', href: 'https://www.figma.com/design/FDrgdikoE2zmB4xv2bNoTD/GameMatch-V2---iPhone-14?node-id=5236-1710&p=f', className: 'btn primary', external: true },
+      { label: 'Ouvrir les maquettes Figma ↗', href: 'https://www.figma.com/design/FDrgdikoE2zmB4xv2bNoTD/Pixolien-V2---iPhone-14?node-id=5236-1710&p=f', className: 'btn primary', external: true },
       { label: 'Code iOS ↗', href: 'https://github.com/ArPimentel/Pixolien-iOS', className: 'btn ghost', external: true },
     ],
   },
