@@ -1,3 +1,6 @@
+# Portfolio + Pixolien — pages publiques indexables.
+# Note : hébergé sous arpimentel.github.io/portfolio/, ce fichier n'est pas à la racine du domaine :
+# Google lit robots.txt à la racine seulement. Le sitemap ci-dessous est à soumettre dans Search Console.
 User-agent: *
 Allow: /
 
