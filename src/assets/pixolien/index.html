@@ -111,7 +111,7 @@ linear-gradient(180deg,#150a3d,#0b0620 55%)}
 .brand em{color:var(--cyan);font-style:normal}
 .icon-btn{width:44px;height:44px;min-height:44px;border-radius:14px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);font-size:19px;position:relative;flex:none}
 .icon-btn .dot{position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--pink);border:2px solid var(--card)}
-.welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
+.welcome{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 12px;margin-top:8px}
 .welcome p{margin:0;color:var(--muted);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.welcome b{color:#fff}
 .welcome .tag{color:var(--cyan);font-size:10.5px;font-weight:900;white-space:nowrap}
 main{flex:1;overflow-y:auto;overflow-x:hidden;min-height:0;scrollbar-width:none}
@@ -693,14 +693,14 @@ html,body{overscroll-behavior:none}
     <!-- ENTRY -->
     <section class="entry" id="entry">
       <div class="logo-mark" aria-hidden="true">
-        <svg class="gm-logo" width="56" aria-hidden="true"><use href="#gm-logo"/></svg>
+        <svg class="gm-logo" viewBox="0 0 144 90" width="56" aria-hidden="true"><use href="#gm-logo"/></svg>
       </div>
       <h2>Pixo<span>lien</span></h2>
       <p class="slogan">Pas une boutique : une communauté de gamers.</p>
       <p class="sub">Vends, loue, achète et échange tes jeux avec d’autres gamers. Tu swipes, tu matches, tu discutes, puis vous vous retrouvez près de chez toi.</p>
 
       <div class="mini-games" aria-hidden="true">
-        <div style="background:linear-gradient(140deg,#7c3aed,#db2777)"><svg class="gm-logo" width="40" aria-hidden="true"><use href="#gm-logo"/></svg></div>
+        <div style="background:linear-gradient(140deg,#7c3aed,#db2777)"><svg class="gm-logo" viewBox="0 0 144 90" width="40" aria-hidden="true"><use href="#gm-logo"/></svg></div>
         <div style="background:linear-gradient(140deg,#0891b2,#22d3ee)">💾</div>
         <div style="background:linear-gradient(140deg,#f59e0b,#ef4444)">👾</div>
         <div style="background:linear-gradient(140deg,#059669,#22d3ee)">🏆</div>
@@ -759,7 +759,7 @@ html,body{overscroll-behavior:none}
       <header class="topbar">
         <div class="top-row">
           <button class="brand" onclick="go('home')" aria-label="Pixolien, accueil">
-            <span class="mark"><svg class="gm-logo" width="29" aria-hidden="true"><use href="#gm-logo"/></svg></span><span>Pixo<em>lien</em></span>
+            <span class="mark"><svg class="gm-logo" viewBox="0 0 144 90" width="29" aria-hidden="true"><use href="#gm-logo"/></svg></span><span>Pixo<em>lien</em></span>
           </button>
           <button class="icon-btn" onclick="openFavorites()" aria-label="Mes favoris">♥<span class="dot" id="favDot" hidden></span></button>
           <button class="icon-btn" onclick="openSheet('settingsSheet')" aria-label="Réglages">⚙️</button>
@@ -916,7 +916,7 @@ html,body{overscroll-behavior:none}
       </main>
 
       <nav class="bottom-nav" aria-label="Navigation principale">
-        <button class="nav-btn active" data-nav="home" onclick="go('home')"><i><svg class="gm-logo" width="27" aria-hidden="true"><use href="#gm-logo"/></svg></i>Accueil</button>
+        <button class="nav-btn active" data-nav="home" onclick="go('home')"><i><svg class="gm-logo" viewBox="0 0 144 90" width="27" aria-hidden="true"><use href="#gm-logo"/></svg></i>Accueil</button>
         <button class="nav-btn" data-nav="gamers" onclick="go('gamers')"><i>👥</i>Gamers</button>
         <div class="plus-wrap"><button class="plus-btn" onclick="openPublish('Vente')" aria-label="Publier une annonce">+</button>Publier</div>
         <button class="nav-btn" data-nav="messages" onclick="go('messages')"><i>💬</i>Messages<span class="badge-num" id="msgBadge">3</span></button>
@@ -928,7 +928,7 @@ html,body{overscroll-behavior:none}
     <section class="sheet" id="detailSheet" aria-label="Détail du jeu">
       <div class="sheet-head">
         <button class="back-btn" onclick="closeSheet('detailSheet')" aria-label="Retour">‹</button>
-        <span class="detail-brand"><svg class="gm-logo" width="74" aria-hidden="true"><use href="#gm-logo"/></svg><span>Pixo<em>lien</em></span></span>
+        <span class="detail-brand"><svg class="gm-logo" viewBox="0 0 144 90" width="74" aria-hidden="true"><use href="#gm-logo"/></svg><span>Pixo<em>lien</em></span></span>
       </div>
       <div class="sheet-body" id="detailBody"></div>
       <div class="sheet-foot two detail-foot">
@@ -995,7 +995,7 @@ html,body{overscroll-behavior:none}
     <section class="sheet" id="publishSheet" aria-label="Publier un jeu">
       <div class="sheet-head publish-head">
         <button class="back-btn" onclick="closeSheet('publishSheet')" aria-label="Retour">‹</button>
-        <span class="publish-brand"><svg class="gm-logo" width="74" aria-hidden="true"><use href="#gm-logo"/></svg><span>Pixo<em>lien</em></span></span>
+        <span class="publish-brand"><svg class="gm-logo" viewBox="0 0 144 90" width="74" aria-hidden="true"><use href="#gm-logo"/></svg><span>Pixo<em>lien</em></span></span>
       </div>
       <div class="sheet-body">
         <h3 class="publish-title" id="publishTitle">Publier un jeu</h3>
@@ -1764,7 +1764,7 @@ function priceHtml(g){
  if(g.type==="Échange")return '<div class="price exchange">🔁 Échange · caution 200 €</div>';
  return '<div class="price">'+g.price+' €'+(g.period?' <small>'+g.period+'</small>':'')+'</div>';
 }
-function padHtml(){return '<svg class="gm-logo" width="72" aria-hidden="true"><use href="#gm-logo"/></svg>'}
+function padHtml(){return '<svg class="gm-logo" viewBox="0 0 144 90" width="72" aria-hidden="true"><use href="#gm-logo"/></svg>'}
 function glyphHtml(g){return g.glyph==="PAD"?padHtml():g.glyph}
 function artHtml(g,badge){
  if(g.photo)return '<div class="art" style="background:linear-gradient(145deg,'+g.c1+','+g.c2+')">'
