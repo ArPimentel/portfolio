@@ -118,8 +118,8 @@ export const PROJECTS: Project[] = [
     title: 'Pixolien', techLine: 'Swift/SwiftUI · iOS',
     cardClass: 'card project-card',
     tag: 'iOS · SwiftUI',
-    benefit: 'Je crée Pixolien pour que les gamers vendent, louent, achètent et échangent leurs jeux entre eux. Pas une boutique.',
-    description: 'Tu swipes les gamers près de chez toi, vous matchez, vous discutez, puis vous vous retrouvez pour vendre, louer, acheter ou échanger. Je lance la bêta gratuite à Lille d’abord ; tu peux déjà essayer la démo web, sans paiement réel.',
+    benefit: 'Je crée Pixolien pour que les gamers vendent, achètent et échangent leurs jeux entre eux. Pas une boutique.',
+    description: 'Tu swipes les gamers près de chez toi, vous matchez, vous discutez, puis vous vous retrouvez pour vendre, acheter ou échanger. Je lance la bêta gratuite à Lille d’abord ; tu peux déjà essayer la démo web, sans paiement réel.',
     chips: ['SwiftUI', 'Swipe', 'Messages'],
     visual: {
       href: 'https://www.figma.com/design/FDrgdikoE2zmB4xv2bNoTD/Pixolien-V2---iPhone-14?node-id=5236-1710&p=f', external: true,
@@ -370,8 +370,8 @@ const PROJECT_TEXTS_ES = [
   },
   {
     tag: 'iOS · SwiftUI',
-    benefit: 'Estoy creando Pixolien para que los gamers vendan, alquilen, compren e intercambien sus juegos entre ellos. No es una tienda.',
-    description: 'Desliza gamers cerca de ti, haz match, conversa y queda para vender, alquilar, comprar o intercambiar. Lanzo primero la beta gratuita en Lille; ya puedes probar la demo web, sin pago real.',
+    benefit: 'Estoy creando Pixolien para que los gamers vendan, compren e intercambien sus juegos entre ellos. No es una tienda.',
+    description: 'Desliza gamers cerca de ti, haz match, conversa y queda para vender, comprar o intercambiar. Lanzo primero la beta gratuita en Lille; ya puedes probar la demo web, sin pago real.',
     chips: ['SwiftUI', 'Swipe', 'Mensajes'],
     alt: 'Maquetas de Pixolien en violeta oscuro y cian: Inicio, Búsqueda, Perfil, Mensajes',
     actions: ['Demo Pixolien ↗', 'Abrir las maquetas de Figma ↗', 'Código iOS ↗'],
