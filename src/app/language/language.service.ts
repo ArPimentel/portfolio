@@ -9,8 +9,8 @@ const TITLES: Record<Lang, string> = {
 };
 
 const DESCRIPTIONS: Record<Lang, string> = {
-  fr: "Portfolio d'Arturo Pimentel, support informatique N1 bilingue français-espagnol à Lille. Professionnel de la restauration en reconversion informatique : Chefs' Compass, Pixolien, ScheduleMaster.",
-  es: "Portafolio de Arturo Pimentel, soporte informático N1 bilingüe francés-español en Lille. Profesional de la restauración en reconversión informática: Chefs' Compass, Pixolien, ScheduleMaster.",
+  fr: "Mon portfolio : support informatique N1 bilingue français-espagnol à Lille. Professionnel de la restauration en reconversion informatique, je présente Chefs' Compass, Pixolien et ScheduleMaster.",
+  es: "Mi portafolio: soporte informático N1 bilingüe francés-español en Lille. Profesional de la restauración en reconversión informática, presento Chefs' Compass, Pixolien y ScheduleMaster.",
 };
 
 @Injectable({ providedIn: 'root' })
