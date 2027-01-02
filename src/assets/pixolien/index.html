@@ -3491,6 +3491,8 @@ $("favDot").hidden=favorites.size===0;
  refresh();
  try{var today=new Date().toISOString().slice(0,10);if(localStorage.getItem("gm-beta-actif")!==today){localStorage.setItem("gm-beta-actif",today);hit("actifs").then(refresh)}}catch(e){}
  var form=document.getElementById("betaForm");if(!form)return;
+ // Le serveur gratuit s’endort : on le réveille dès l’ouverture de la page.
+ fetch("https://pixolien-api.onrender.com/health",{mode:"no-cors"}).catch(function(){});
  form.addEventListener("submit",function(ev){
   ev.preventDefault();
   var status=document.getElementById("betaStatus"),btn=document.getElementById("betaBtn");
