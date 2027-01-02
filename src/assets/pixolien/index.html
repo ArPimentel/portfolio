@@ -3498,24 +3498,24 @@ $("favDot").hidden=favorites.size===0;
   var email=document.getElementById("betaEmail").value.trim().toLowerCase();
   try{if(localStorage.getItem("gm-beta-inscrit")===email){status.textContent="Tu es déjà inscrit(e) avec cet e-mail sur cet appareil. Merci !";return}}catch(e){}
   btn.disabled=true;btn.textContent="Envoi en cours…";status.textContent="";
-  var payload={_subject:"[Pixolien Bêta] Nouvelle inscription",_template:"table",pseudo:document.getElementById("betaPseudo").value.trim(),email:email,ville:document.getElementById("betaVille").value,console:document.getElementById("betaConsole").value,demande_iphone:document.getElementById("betaIphone").checked?"OUI":"non",echange_lille:document.getElementById("betaEchange").checked?"OUI":"non",retour:document.getElementById("betaRetour").value.trim(),consentement:"oui",source:"demo-github-pages"};
-  fetch("https://formsubmit.co/ajax/pimentel.arturo@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)})
-  .then(function(r){return r.json()})
-  .then(function(d){
-    var ok=d&&(d.success===true||d.success==="true");
-    var activation=d&&String(d.message||"").toLowerCase().indexOf("activation")>-1;
-    if(!ok&&!activation)throw new Error((d&&d.message)||"Envoi refusé");
+  var wake=setTimeout(function(){status.textContent="Le serveur se réveille, ça peut prendre une minute. Garde la page ouverte."},4000);
+  var payload={pseudo:document.getElementById("betaPseudo").value.trim(),email:email,city:document.getElementById("betaVille").value,console:document.getElementById("betaConsole").value,wantsIphone:document.getElementById("betaIphone").checked,wantsExchange:document.getElementById("betaEchange").checked,feedback:document.getElementById("betaRetour").value.trim(),consent:document.getElementById("betaConsent").checked};
+  fetch("https://pixolien-api.onrender.com/beta",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)})
+  .catch(function(){throw new Error("Le serveur ne répond pas.")})
+  .then(function(r){if(!r.ok)return r.json().catch(function(){return {}}).then(function(d){throw new Error(d.message||"Le serveur ne répond pas.")})})
+  .then(function(){
+    clearTimeout(wake);
     var jobs=[hit("inscriptions")];
-    if(payload.demande_iphone==="OUI")jobs.push(hit("demandes-iphone"));
-    if(payload.echange_lille==="OUI"&&payload.ville!=="Autre ville")jobs.push(hit("echanges-lille"));
-    if(payload.retour)jobs.push(hit("retours"));
+    if(payload.wantsIphone)jobs.push(hit("demandes-iphone"));
+    if(payload.wantsExchange&&payload.city!=="Autre ville")jobs.push(hit("echanges-lille"));
+    if(payload.feedback)jobs.push(hit("retours"));
     return Promise.all(jobs).then(function(){
       try{localStorage.setItem("gm-beta-inscrit",email)}catch(e){}
-      status.textContent=activation?"Inscription reçue. Merci ! Je te confirme par e-mail très vite.":"Inscription bêta confirmée. Merci ! Je t’écrirai pour tester et échanger à Lille.";
+      status.textContent="Inscription bêta confirmée. Merci ! Je t’écrirai pour tester et échanger à Lille.";
       btn.textContent="Inscrit(e) ✓";refresh();
     });
   })
-  .catch(function(err){btn.disabled=false;btn.textContent="Rejoindre la bêta gratuite →";status.textContent="L’envoi n’a pas abouti ("+err.message+"). Réessaie dans un instant, ton inscription n’est pas perdue si tu réessaies."});
+  .catch(function(err){clearTimeout(wake);btn.disabled=false;btn.textContent="Rejoindre la bêta gratuite →";status.textContent="L’envoi n’a pas abouti. "+err.message+" Réessaie dans un instant."});
  });
 })();
 </script>
